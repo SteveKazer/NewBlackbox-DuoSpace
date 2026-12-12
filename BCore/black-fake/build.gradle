@@ -3,6 +3,7 @@ plugins {
 }
 
 android {
+    namespace 'top.niunaijun.blackfake'
     compileSdk rootProject.ext.compileSdk
     buildToolsVersion rootProject.ext.buildToolsVersion
 

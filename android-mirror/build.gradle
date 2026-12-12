@@ -3,6 +3,7 @@ plugins {
 }
 
 android {
+    namespace 'black.android'
     compileSdk rootProject.ext.compileSdk
 
     aidlPackagedList "android/app/IServiceConnection.aidl"

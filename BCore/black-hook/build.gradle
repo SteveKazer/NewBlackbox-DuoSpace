@@ -3,6 +3,7 @@ plugins {
 }
 
 android {
+    namespace 'top.niunaijun.jnihook'
     compileSdk rootProject.ext.compileSdk
     buildToolsVersion rootProject.ext.buildToolsVersion
 

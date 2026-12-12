@@ -4,6 +4,7 @@ plugins {
 }
 
 android {
+    namespace 'top.niunaijun.bcore'
     compileSdk rootProject.ext.compileSdk
 
     defaultConfig {

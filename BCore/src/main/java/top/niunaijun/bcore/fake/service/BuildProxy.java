@@ -1,6 +1,7 @@
 package top.niunaijun.bcore.fake.service;
 
 import black.android.os.Build;
+import top.niunaijun.bcore.fake.frameworks.FakeDeviceManager;
 import top.niunaijun.bcore.fake.hook.ClassInvocationStub;
 
 public class BuildProxy extends ClassInvocationStub {
@@ -12,18 +13,18 @@ public class BuildProxy extends ClassInvocationStub {
 
     @Override
     protected void inject(Object baseInvocation, Object proxyInvocation) {
-        Build.BOARD.set("umi");
-        Build.BRAND.set("Xiaomi");
-        Build.DEVICE.set("umi");
-        Build.DISPLAY.set("QKQ1.191117.002 test-keys");
-        Build.HOST.set("c5-miui-ota-bd074.bj");
-        Build.ID.set("QKQ1.191117.002");
-        Build.MANUFACTURER.set("Xiaomi");
-        Build.MODEL.set("Mi 10");
-        Build.PRODUCT.set("umi");
-        Build.TAGS.set("release-keys");
-        Build.TYPE.set("user");
-        Build.USER.set("builder");
+        Build.BOARD.set(FakeDeviceManager.get("ro.product.board", ""));
+        Build.BRAND.set(FakeDeviceManager.get("ro.product.brand", "Android"));
+        Build.DEVICE.set(FakeDeviceManager.get("ro.product.device", ""));
+        Build.DISPLAY.set(FakeDeviceManager.get("ro.build.display.id", ""));
+        Build.HOST.set(FakeDeviceManager.get("ro.build.host", ""));
+        Build.ID.set(FakeDeviceManager.get("ro.build.id", ""));
+        Build.MANUFACTURER.set(FakeDeviceManager.get("ro.product.manufacturer", "Android"));
+        Build.MODEL.set(FakeDeviceManager.get("ro.product.model", "Android"));
+        Build.PRODUCT.set(FakeDeviceManager.get("ro.product.name", ""));
+        Build.TAGS.set(FakeDeviceManager.get("ro.build.tags", "release-keys"));
+        Build.TYPE.set(FakeDeviceManager.get("ro.build.type", "user"));
+        Build.USER.set(FakeDeviceManager.get("ro.build.user", "builder"));
     }
 
     @Override
