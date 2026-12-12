@@ -1,3 +1,3 @@
-package top.niunaijun.bcore.core.system.location;
+package top.niunaijun.bcore.entity.location;
 
 parcelable BLocationConfig;
