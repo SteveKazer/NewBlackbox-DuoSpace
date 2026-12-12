@@ -13,18 +13,30 @@ public class BuildProxy extends ClassInvocationStub {
 
     @Override
     protected void inject(Object baseInvocation, Object proxyInvocation) {
-        Build.BOARD.set(FakeDeviceManager.get("ro.product.board", ""));
-        Build.BRAND.set(FakeDeviceManager.get("ro.product.brand", "Android"));
-        Build.DEVICE.set(FakeDeviceManager.get("ro.product.device", ""));
-        Build.DISPLAY.set(FakeDeviceManager.get("ro.build.display.id", ""));
-        Build.HOST.set(FakeDeviceManager.get("ro.build.host", ""));
-        Build.ID.set(FakeDeviceManager.get("ro.build.id", ""));
-        Build.MANUFACTURER.set(FakeDeviceManager.get("ro.product.manufacturer", "Android"));
-        Build.MODEL.set(FakeDeviceManager.get("ro.product.model", "Android"));
-        Build.PRODUCT.set(FakeDeviceManager.get("ro.product.name", ""));
-        Build.TAGS.set(FakeDeviceManager.get("ro.build.tags", "release-keys"));
-        Build.TYPE.set(FakeDeviceManager.get("ro.build.type", "user"));
-        Build.USER.set(FakeDeviceManager.get("ro.build.user", "builder"));
+        // No device profile means: do not touch anything, behave like a plain clone.
+        if (!FakeDeviceManager.hasConfig()) {
+            return;
+        }
+        set("ro.product.board", Build.BOARD);
+        set("ro.product.brand", Build.BRAND);
+        set("ro.product.device", Build.DEVICE);
+        set("ro.build.display.id", Build.DISPLAY);
+        set("ro.build.host", Build.HOST);
+        set("ro.build.id", Build.ID);
+        set("ro.product.manufacturer", Build.MANUFACTURER);
+        set("ro.product.model", Build.MODEL);
+        set("ro.product.name", Build.PRODUCT);
+        set("ro.build.tags", Build.TAGS);
+        set("ro.build.type", Build.TYPE);
+        set("ro.build.user", Build.USER);
+    }
+
+    private static void set(String key, black.Reflector.FieldWrapper<String> target) {
+        String value = FakeDeviceManager.get(key, "");
+        if (value.isEmpty()) {
+            return;
+        }
+        target.set(value);
     }
 
     @Override

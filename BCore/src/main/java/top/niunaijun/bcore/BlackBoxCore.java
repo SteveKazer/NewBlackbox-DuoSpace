@@ -149,8 +149,13 @@ public class BlackBoxCore extends ClientConfiguration {
             }
         }
 
-        xcrash.XCrash.init(context);
-        HookManager.get().init();
+        // Native hooks must never run in the host (main) process: doing so causes
+        // signal-level crashes on modern Android without any catchable exception.
+        // Only the dedicated server process and virtual-app client processes need them.
+        if (!isMainProcess()) {
+            xcrash.XCrash.init(context);
+            HookManager.get().init();
+        }
     }
 
     public void doCreate() {

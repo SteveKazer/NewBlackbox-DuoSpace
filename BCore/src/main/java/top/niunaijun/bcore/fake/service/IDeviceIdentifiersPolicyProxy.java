@@ -9,6 +9,7 @@ import top.niunaijun.bcore.fake.hook.BinderInvocationStub;
 import top.niunaijun.bcore.fake.hook.MethodHook;
 import top.niunaijun.bcore.fake.hook.ProxyMethod;
 import top.niunaijun.bcore.fake.service.base.PkgMethodProxy;
+import top.niunaijun.bcore.fake.frameworks.FakeDeviceManager;
 import top.niunaijun.bcore.utils.Md5Utils;
 
 public class IDeviceIdentifiersPolicyProxy extends BinderInvocationStub {
@@ -42,6 +43,8 @@ public class IDeviceIdentifiersPolicyProxy extends BinderInvocationStub {
 
         @Override
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
+            String serial = FakeDeviceManager.get("fake.serial", "");
+            if (!serial.isEmpty()) return serial;
             return Md5Utils.md5(BlackBoxCore.getHostPkg());
         }
     }

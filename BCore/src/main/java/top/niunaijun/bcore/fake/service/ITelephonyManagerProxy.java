@@ -14,6 +14,7 @@ import top.niunaijun.bcore.fake.frameworks.BLocationManager;
 import top.niunaijun.bcore.fake.hook.BinderInvocationStub;
 import top.niunaijun.bcore.fake.hook.MethodHook;
 import top.niunaijun.bcore.fake.hook.ProxyMethod;
+import top.niunaijun.bcore.fake.frameworks.FakeDeviceManager;
 import top.niunaijun.bcore.utils.Md5Utils;
 
 public class ITelephonyManagerProxy extends BinderInvocationStub {
@@ -44,6 +45,8 @@ public class ITelephonyManagerProxy extends BinderInvocationStub {
 
         @Override
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
+            String imei = FakeDeviceManager.get("fake.imei", "");
+            if (!imei.isEmpty()) return imei;
             return Md5Utils.md5(BlackBoxCore.getHostPkg());
         }
     }
@@ -53,6 +56,8 @@ public class ITelephonyManagerProxy extends BinderInvocationStub {
 
         @Override
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
+            String imei = FakeDeviceManager.get("fake.imei", "");
+            if (!imei.isEmpty()) return imei;
             return Md5Utils.md5(BlackBoxCore.getHostPkg());
         }
     }
@@ -89,6 +94,8 @@ public class ITelephonyManagerProxy extends BinderInvocationStub {
 
         @Override
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
+            String imsi = FakeDeviceManager.get("fake.imsi", "");
+            if (!imsi.isEmpty()) return imsi;
             return Md5Utils.md5(BlackBoxCore.getHostPkg());
         }
     }
@@ -98,6 +105,8 @@ public class ITelephonyManagerProxy extends BinderInvocationStub {
 
         @Override
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
+            String imei = FakeDeviceManager.get("fake.imei", "");
+            if (!imei.isEmpty()) return imei;
             return Md5Utils.md5(BlackBoxCore.getHostPkg());
         }
     }

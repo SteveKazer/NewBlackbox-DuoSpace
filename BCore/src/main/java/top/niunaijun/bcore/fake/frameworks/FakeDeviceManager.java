@@ -33,4 +33,16 @@ public final class FakeDeviceManager {
         String value = sProps.getProperty(key);
         return value == null || value.isEmpty() ? def : value;
     }
+
+    /**
+     * True only when the host app actually wrote a real-device profile.
+     * When false, the BuildProxy must leave the real device values untouched,
+     * so a clone without device spoofing behaves exactly like a normal clone.
+     */
+    public static synchronized boolean hasConfig() {
+        if (sProps.isEmpty()) {
+            reload();
+        }
+        return !sProps.isEmpty();
+    }
 }
