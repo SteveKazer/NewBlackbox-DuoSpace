@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace 'top.niunaijun.blackbox.xposed'
+    namespace 'de.robv.android.xposed'
     compileSdk rootProject.ext.compileSdk
     ndkVersion rootProject.ext.ndkVersion
 

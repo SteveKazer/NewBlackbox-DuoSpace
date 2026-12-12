@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace 'black.android'
+    namespace 'top.niunaijun.android_mirror'
     compileSdk rootProject.ext.compileSdk
 
     aidlPackagedList "android/app/IServiceConnection.aidl"
