@@ -1,5 +1,6 @@
 package top.niunaijun.bcore.fake.frameworks;
 
+import java.io.File;
 import java.io.FileInputStream;
 import java.util.Properties;
 
