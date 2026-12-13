@@ -451,7 +451,13 @@ public class BActivityThread extends IBActivityThread.Stub {
             } catch (Throwable ignored) { }
         }
         if (BlackBoxCore.get().isHideXposed()) {
-            NativeCore.hideXposed();
+            // native 调用在模拟器 houdini 转译环境下可能抛 UnsatisfiedLinkError 等，
+            // 不能让它拖垮分身启动（Java 崩溃可挡；native SIGSEGV 由系统日志定位）
+            try {
+                NativeCore.hideXposed();
+            } catch (Throwable t) {
+                t.printStackTrace();
+            }
         }
     }
 
