@@ -58,14 +58,27 @@ public class ServiceManager {
     }
 
     public static void initBlackManager() {
-        BlackBoxCore.get().getService(ACTIVITY_MANAGER);
-        BlackBoxCore.get().getService(JOB_MANAGER);
-        BlackBoxCore.get().getService(PACKAGE_MANAGER);
-        BlackBoxCore.get().getService(STORAGE_MANAGER);
-        BlackBoxCore.get().getService(USER_MANAGER);
-        BlackBoxCore.get().getService(XPOSED_MANAGER);
-        BlackBoxCore.get().getService(ACCOUNT_MANAGER);
-        BlackBoxCore.get().getService(LOCATION_MANAGER);
-        BlackBoxCore.get().getService(NOTIFICATION_MANAGER);
+        initService(ACTIVITY_MANAGER);
+        initService(JOB_MANAGER);
+        initService(PACKAGE_MANAGER);
+        initService(STORAGE_MANAGER);
+        initService(USER_MANAGER);
+        initService(XPOSED_MANAGER);
+        initService(ACCOUNT_MANAGER);
+        initService(LOCATION_MANAGER);
+        initService(NOTIFICATION_MANAGER);
+    }
+
+    private static void initService(String name) {
+        try {
+            IBinder binder = BlackBoxCore.get().getService(name);
+            if (binder == null) {
+                top.niunaijun.bcore.utils.Slog.d("ServiceManager", "service unavailable: " + name);
+                BlackBoxCore.get().recordEngineError("service unavailable: " + name);
+            }
+        } catch (Throwable t) {
+            top.niunaijun.bcore.utils.Slog.d("ServiceManager", "service init error: " + name + " " + t);
+            BlackBoxCore.get().recordEngineError("service init error: " + name + " " + t);
+        }
     }
 }

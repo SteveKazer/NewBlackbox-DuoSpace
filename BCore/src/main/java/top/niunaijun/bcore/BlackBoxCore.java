@@ -373,26 +373,30 @@ public class BlackBoxCore extends ClientConfiguration {
 
         Bundle bundle = new Bundle();
         bundle.putString("_B_|_server_name_", name);
-        Bundle vm = ProviderCall.callSafely(ProxyManifest.getBindProvider(), "VM", null, bundle);
-        if (vm == null) {
-            // server 进程未就绪或已被回收，provider 无法应答。
-            // 不缓存 null，否则后续调用会一直命中坏缓存。
-            Slog.d(TAG, "getService: provider reply null for " + name);
-            recordEngineError("getService(" + name + "): provider reply null");
-            mServerAlive = false;
-            mServerRetryAt = android.os.SystemClock.uptimeMillis() + SERVER_COOLDOWN;
-            return null;
+        // 单次调用失败常是瞬时的（:black 进程刚好重启/被回收），这里重试几次，
+        // 避免一次偶发失败就把整个进程的服务通路打断
+        for (int attempt = 1; attempt <= 3; attempt++) {
+            Bundle vm = ProviderCall.callSafely(ProxyManifest.getBindProvider(), "VM", null, bundle, 2);
+            if (vm != null) {
+                IBinder newBinder = BundleCompat.getBinder(vm, "_B_|_server_");
+                if (newBinder != null) {
+                    mServices.put(name, newBinder);
+                    return newBinder;
+                }
+                Slog.d(TAG, "getService: binder null for " + name);
+                recordEngineError("getService(" + name + "): binder null in reply");
+                return null;
+            }
+            if (attempt < 3) {
+                android.os.SystemClock.sleep(200);
+            }
         }
-        IBinder newBinder = BundleCompat.getBinder(vm, "_B_|_server_");
-        if (newBinder == null) {
-            Slog.d(TAG, "getService: binder null for " + name);
-            recordEngineError("getService(" + name + "): binder null in reply");
-            mServerAlive = false;
-            mServerRetryAt = android.os.SystemClock.uptimeMillis() + SERVER_COOLDOWN;
-            return null;
-        }
-        mServices.put(name, newBinder);
-        return newBinder;
+        Slog.d(TAG, "getService: provider reply null for " + name);
+        recordEngineError("getService(" + name + "): provider reply null (3 attempts)");
+        // 单次失败不进入长冷却，只标记 server 状态异常，下次调用会重新探测
+        mServerAlive = false;
+        mServerRetryAt = android.os.SystemClock.uptimeMillis() + 500;
+        return null;
     }
 
     /**
@@ -502,6 +506,28 @@ public class BlackBoxCore extends ClientConfiguration {
 
     private static String getProcessNameSafe() {
         try {
+            // getRunningAppProcesses 在 Android 11+ 会被过滤，拿不到自己 :p0 进程，
+            // 这里用 /proc/self/cmdline 更可靠
+            byte[] cmdline = new byte[256];
+            java.io.FileInputStream fis = new java.io.FileInputStream("/proc/self/cmdline");
+            try {
+                int n = fis.read(cmdline);
+                if (n > 0) {
+                    String name = new String(cmdline, 0, n, "UTF-8");
+                    int end = name.indexOf('\0');
+                    if (end > 0) {
+                        name = name.substring(0, end);
+                    }
+                    if (!name.isEmpty()) {
+                        return name;
+                    }
+                }
+            } finally {
+                fis.close();
+            }
+        } catch (Throwable ignored) {
+        }
+        try {
             return getProcessName(getContext());
         } catch (Throwable e) {
             return "unknown";
@@ -598,9 +624,9 @@ public class BlackBoxCore extends ClientConfiguration {
         String CHANNEL_ONE_NAME = "blackbox_core";
 
         if (BuildCompat.isOreo()) {
-            NotificationChannel notificationChannel = new NotificationChannel(CHANNEL_ONE_ID, CHANNEL_ONE_NAME, NotificationManager.IMPORTANCE_HIGH);
-            notificationChannel.enableLights(true);
-            notificationChannel.setLightColor(Color.RED);
+            // 低优先级：保活通知不应该弹横幅打扰用户
+            NotificationChannel notificationChannel = new NotificationChannel(CHANNEL_ONE_ID, CHANNEL_ONE_NAME, NotificationManager.IMPORTANCE_LOW);
+            notificationChannel.setShowBadge(false);
             notificationChannel.setShowBadge(true);
             notificationChannel.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
             nm.createNotificationChannel(notificationChannel);
