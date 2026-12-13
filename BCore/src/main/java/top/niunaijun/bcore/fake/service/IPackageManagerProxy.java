@@ -496,4 +496,18 @@ public class IPackageManagerProxy extends BinderInvocationStub {
             return PackageManager.COMPONENT_ENABLED_STATE_DEFAULT;
         }
     }
+
+    @ProxyMethod("setComponentEnabledSetting")
+    public static class SetComponentEnabledSetting extends MethodHook {
+
+        @Override
+        protected Object hook(Object who, Method method, Object[] args) throws Throwable {
+            // 虚拟应用 uid 不拥有目标包名（如 com.deepseek.chat），真实调用必被
+            // system server 以 SecurityException("Attempt to change component state")
+            // 拒绝并杀死应用线程（AppCompat 按应用语言功能会开关
+            // AppLocalesMetadataHolderService 组件）。与 GetComponentEnabledSetting
+            // 返回 DEFAULT 对称：静默接受，不做持久化。
+            return null;
+        }
+    }
 }
