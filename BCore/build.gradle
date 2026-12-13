@@ -14,7 +14,10 @@ android {
         consumerProguardFiles 'consumer-rules.pro'
         externalNativeBuild {
             cmake {
-                abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+                // 只保留 arm 双架构：x86/x86_64 设备（如雷电模拟器）会以 x86 装宿主，
+                // 导致分身进程 x86_64 无法加载 arm-only 目标应用的 so。
+                // arm-only 宿主在模拟器上会走 houdini arm 转译模式，分身进程即为 arm。
+                abiFilters 'armeabi-v7a', 'arm64-v8a'
             }
         }
     }
