@@ -149,12 +149,18 @@ public class BlackBoxCore extends ClientConfiguration {
 
         if (isServerProcess()) {
             if (clientConfiguration.isEnableDaemonService()) {
-                Intent intent = new Intent();
-                intent.setClass(getContext(), DaemonService.class);
-                if (BuildCompat.isOreo()) {
-                    getContext().startForegroundService(intent);
-                } else {
-                    getContext().startService(intent);
+                // 必须兜住：启动前台服务失败不能连带杀死 :black 进程
+                try {
+                    Intent intent = new Intent();
+                    intent.setClass(getContext(), DaemonService.class);
+                    if (BuildCompat.isOreo()) {
+                        getContext().startForegroundService(intent);
+                    } else {
+                        getContext().startService(intent);
+                    }
+                } catch (Throwable t) {
+                    Slog.e(TAG, "start daemon service failed: " + t);
+                    recordEngineError("start daemon service failed: " + t);
                 }
             }
         }
