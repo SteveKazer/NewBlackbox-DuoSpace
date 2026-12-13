@@ -21,9 +21,16 @@ public class BXposedManager extends BlackManager<IBXposedManagerService> {
         return ServiceManager.XPOSED_MANAGER;
     }
 
+    /**
+     * 服务 binder 未就绪（server 进程未启动/服务未发布）时 getService() 返回 null，
+     * 真机上时序与模拟器不同会触发（DeepSeek 启动崩溃实锤）。
+     * 未启用 Xposed / 无模块 是这里的正确降级语义：isXPEnable=false、模块列表为空。
+     */
     public boolean isXPEnable() {
+        IBXposedManagerService service = getService();
+        if (service == null) return false;
         try {
-            return getService().isXPEnable();
+            return service.isXPEnable();
         } catch (RemoteException e) {
             e.printStackTrace();
         }
@@ -31,16 +38,20 @@ public class BXposedManager extends BlackManager<IBXposedManagerService> {
     }
 
     public void setXPEnable(boolean enable) {
+        IBXposedManagerService service = getService();
+        if (service == null) return;
         try {
-            getService().setXPEnable(enable);
+            service.setXPEnable(enable);
         } catch (RemoteException e) {
             e.printStackTrace();
         }
     }
 
     public boolean isModuleEnable(String packageName) {
+        IBXposedManagerService service = getService();
+        if (service == null) return false;
         try {
-            return getService().isModuleEnable(packageName);
+            return service.isModuleEnable(packageName);
         } catch (RemoteException e) {
             e.printStackTrace();
         }
@@ -48,16 +59,20 @@ public class BXposedManager extends BlackManager<IBXposedManagerService> {
     }
 
     public void setModuleEnable(String packageName, boolean enable) {
+        IBXposedManagerService service = getService();
+        if (service == null) return;
         try {
-            getService().setModuleEnable(packageName, enable);
+            service.setModuleEnable(packageName, enable);
         } catch (RemoteException e) {
             e.printStackTrace();
         }
     }
 
     public List<InstalledModule> getInstalledModules() {
+        IBXposedManagerService service = getService();
+        if (service == null) return Collections.emptyList();
         try {
-            return getService().getInstalledModules();
+            return service.getInstalledModules();
         } catch (RemoteException e) {
             e.printStackTrace();
         }
