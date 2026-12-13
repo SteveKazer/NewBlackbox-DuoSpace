@@ -35,6 +35,7 @@ import top.niunaijun.bcore.fake.service.IFlymePermissionServiceProxy;
 import top.niunaijun.bcore.fake.service.IGraphicsStatsProxy;
 import top.niunaijun.bcore.fake.service.IJobServiceProxy;
 import top.niunaijun.bcore.fake.service.ILauncherAppsProxy;
+import top.niunaijun.bcore.fake.service.ILocaleManagerProxy;
 import top.niunaijun.bcore.fake.service.ILocationManagerProxy;
 import top.niunaijun.bcore.fake.service.IMediaRouterServiceProxy;
 import top.niunaijun.bcore.fake.service.IMediaSessionManagerProxy;
@@ -147,6 +148,10 @@ public class HookManager {
             // 9.0
             if (BuildCompat.isPie()) {
                 addInjector(new ISystemUpdateProxy());
+            }
+            // 13.0：应用级语言设置，虚拟应用无 CHANGE_CONFIGURATION 权限会被 system server 拒绝
+            if (BuildCompat.isT()) {
+                addInjector(new ILocaleManagerProxy());
             }
             //fix flyme service
             if (IFlymePermissionService.TYPE != null) {
