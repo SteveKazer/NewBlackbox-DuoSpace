@@ -20,6 +20,22 @@ public class BLocationManager extends BlackManager<IBLocationManagerService> {
     public static final int GLOBAL_MODE = 1;
     public static final int OWN_MODE = 2;
 
+    /** AppOps: OP_COARSE_LOCATION */
+    public static final int OP_COARSE_LOCATION = 0;
+    /** AppOps: OP_FINE_LOCATION */
+    public static final int OP_FINE_LOCATION = 1;
+
+    /** 是否为定位相关权限。 */
+    public static boolean isLocationPermission(String permission) {
+        return "android.permission.ACCESS_FINE_LOCATION".equals(permission)
+                || "android.permission.ACCESS_COARSE_LOCATION".equals(permission);
+    }
+
+    /** 是否为定位相关 AppOps。 */
+    public static boolean isLocationOp(int op) {
+        return op == OP_COARSE_LOCATION || op == OP_FINE_LOCATION;
+    }
+
     public static BLocationManager get() {
         return sLocationManager;
     }
@@ -43,9 +59,7 @@ public class BLocationManager extends BlackManager<IBLocationManagerService> {
 
     public void setPattern(int userId, String pkg, int pattern) {
         // 先落本地状态：server 不可用时也要保证开关语义一致
-        if (pattern == CLOSE_MODE) {
-            BLocationStore.remove(userId, pkg);
-        }
+        BLocationStore.setEnabled(userId, pkg, pattern != CLOSE_MODE);
         try {
             IBLocationManagerService service = getService();
             if (service != null) {
@@ -57,6 +71,15 @@ public class BLocationManager extends BlackManager<IBLocationManagerService> {
     }
 
     public int getPattern(int userId, String pkg) {
+        // 本地存储优先：定位查询是高频路径，走 IPC 在 server 不可用时会阻塞数秒
+        Boolean local = BLocationStore.isEnabled(userId, pkg);
+        if (local == null) {
+            // 写入方与读取方的 userId 不一致时兜底
+            local = BLocationStore.isEnabledAnyUser(pkg);
+        }
+        if (local != null) {
+            return local ? OWN_MODE : CLOSE_MODE;
+        }
         int pattern = CLOSE_MODE;
         try {
             IBLocationManagerService service = getService();
@@ -65,12 +88,6 @@ public class BLocationManager extends BlackManager<IBLocationManagerService> {
             }
         } catch (Throwable e) {
             e.printStackTrace();
-        }
-        if (pattern == CLOSE_MODE && pkg != null) {
-            // server 未就绪/未同步时回落到本地存储
-            if (BLocationStore.get(userId, pkg) != null) {
-                pattern = OWN_MODE;
-            }
         }
         return pattern;
     }
@@ -118,6 +135,14 @@ public class BLocationManager extends BlackManager<IBLocationManagerService> {
     }
 
     public BLocation getLocation(int userId, String pkg) {
+        // 本地存储优先（高频路径，避免每次都走跨进程 IPC）
+        double[] ll = BLocationStore.get(userId, pkg);
+        if (ll == null) {
+            ll = BLocationStore.getAnyUser(pkg);
+        }
+        if (ll != null) {
+            return new BLocation(ll[0], ll[1]);
+        }
         BLocation location = null;
         try {
             IBLocationManagerService service = getService();
@@ -126,13 +151,6 @@ public class BLocationManager extends BlackManager<IBLocationManagerService> {
             }
         } catch (Throwable e) {
             e.printStackTrace();
-        }
-        if (location == null && pkg != null) {
-            // server 不可用时回落到本地存储，避免分身应用拿不到定位
-            double[] ll = BLocationStore.get(userId, pkg);
-            if (ll != null) {
-                location = new BLocation(ll[0], ll[1]);
-            }
         }
         return location;
     }

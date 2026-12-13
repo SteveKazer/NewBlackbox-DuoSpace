@@ -105,6 +105,7 @@ public class HCallbackProxy implements IInjectHook, Handler.Callback {
     }
 
     private boolean handleLaunchActivity(Object client) {
+        long start = android.os.SystemClock.uptimeMillis();
         Object r;
         if (BuildCompat.isPie()) {
             // ClientTransaction
@@ -148,10 +149,13 @@ public class HCallbackProxy implements IInjectHook, Handler.Callback {
                     ActivityThread.ActivityClientRecord.intent.set(r, intent);
                     ActivityThread.ActivityClientRecord.activityInfo.set(r, activityInfo);
                 }
+                BlackBoxCore.get().recordEngineDebug("launch", "stub prepared pkg=" + activityInfo.packageName
+                        + " cost=" + (android.os.SystemClock.uptimeMillis() - start) + "ms");
                 return true;
             }
 
             if (!BActivityThread.currentActivityThread().isInit()) {
+                BlackBoxCore.get().recordEngineDebug("launch", "bindApplication " + activityInfo.packageName);
                 BActivityThread.currentActivityThread().bindApplication(activityInfo.packageName, activityInfo.processName);
                 return true;
             }

@@ -16,6 +16,7 @@ import java.util.Objects;
 import black.android.location.ILocationManager;
 import black.android.location.provider.ProviderProperties;
 import black.android.os.ServiceManager;
+import top.niunaijun.bcore.BlackBoxCore;
 import top.niunaijun.bcore.app.BActivityThread;
 import top.niunaijun.bcore.entity.location.BLocation;
 import top.niunaijun.bcore.fake.frameworks.BLocationManager;
@@ -123,8 +124,13 @@ public class ILocationManagerProxy extends BinderInvocationStub {
         @Override
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
             Log.d(TAG, "GetLastLocation");
-            if (BLocationManager.isFakeLocationEnable()) {
-                BLocation location = BLocationManager.get().getLocation(BActivityThread.getUserId(), BActivityThread.getAppPackageName());
+            boolean fake = BLocationManager.isFakeLocationEnable();
+            BLocation location = fake
+                    ? BLocationManager.get().getLocation(BActivityThread.getUserId(), BActivityThread.getAppPackageName())
+                    : null;
+            BlackBoxCore.get().recordEngineDebug(TAG, "getLastLocation fake=" + fake
+                    + " location=" + (location != null));
+            if (fake) {
                 // 定位为空时返回 null，不能 NPE，否则分身应用直接崩
                 return location != null ? location.convert2SystemLocation() : null;
             }
@@ -138,8 +144,13 @@ public class ILocationManagerProxy extends BinderInvocationStub {
         @Override
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
             Log.d(TAG, "GetLastKnownLocation");
-            if (BLocationManager.isFakeLocationEnable()) {
-                BLocation location = BLocationManager.get().getLocation(BActivityThread.getUserId(), BActivityThread.getAppPackageName());
+            boolean fake = BLocationManager.isFakeLocationEnable();
+            BLocation location = fake
+                    ? BLocationManager.get().getLocation(BActivityThread.getUserId(), BActivityThread.getAppPackageName())
+                    : null;
+            BlackBoxCore.get().recordEngineDebug(TAG, "getLastKnownLocation fake=" + fake
+                    + " location=" + (location != null));
+            if (fake) {
                 return location != null ? location.convert2SystemLocation() : null;
             }
             return method.invoke(who, args);
@@ -152,8 +163,13 @@ public class ILocationManagerProxy extends BinderInvocationStub {
         @Override
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
             Log.d(TAG, "GetCurrentLocation");
-            if (BLocationManager.isFakeLocationEnable()) {
-                BLocation location = BLocationManager.get().getLocation(BActivityThread.getUserId(), BActivityThread.getAppPackageName());
+            boolean fake = BLocationManager.isFakeLocationEnable();
+            BLocation location = fake
+                    ? BLocationManager.get().getLocation(BActivityThread.getUserId(), BActivityThread.getAppPackageName())
+                    : null;
+            BlackBoxCore.get().recordEngineDebug(TAG, "getCurrentLocation fake=" + fake
+                    + " location=" + (location != null));
+            if (fake) {
                 return location != null ? location.convert2SystemLocation() : null;
             }
             return method.invoke(who, args);
@@ -171,7 +187,31 @@ public class ILocationManagerProxy extends BinderInvocationStub {
                 if (args[1] instanceof IInterface) {
                     IInterface listener = (IInterface) args[1];
                     BLocationManager.get().requestLocationUpdates(listener.asBinder());
+                    BlackBoxCore.get().recordEngineDebug(TAG, "requestLocationUpdates provider="
+                            + (args[0] instanceof String ? args[0] : "?") + " -> fake registered");
                     return 0;
+                }
+            }
+            BlackBoxCore.get().recordEngineDebug(TAG, "requestLocationUpdates provider="
+                    + (args != null && args.length > 0 && args[0] instanceof String ? args[0] : "?")
+                    + " -> real system");
+            return method.invoke(who, args);
+        }
+    }
+
+    /**
+     * 分身应用自查定位 provider 是否可用时，虚拟定位开启应直接返回可用，
+     * 否则应用会认为没有定位源而放弃定位。
+     */
+    @ProxyMethod("isProviderEnabled")
+    public static class IsProviderEnabled extends MethodHook {
+
+        @Override
+        protected Object hook(Object who, Method method, Object[] args) throws Throwable {
+            if (BLocationManager.isFakeLocationEnable()) {
+                String provider = args != null && args.length > 0 && args[0] instanceof String ? (String) args[0] : null;
+                if (LocationManager.GPS_PROVIDER.equals(provider) || LocationManager.NETWORK_PROVIDER.equals(provider)) {
+                    return true;
                 }
             }
             return method.invoke(who, args);

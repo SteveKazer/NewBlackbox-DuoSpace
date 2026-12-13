@@ -5,10 +5,12 @@ import android.content.ContentValues;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.IBinder;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import top.niunaijun.bcore.BlackBoxCore;
 import top.niunaijun.bcore.utils.Slog;
 import top.niunaijun.bcore.utils.compat.BundleCompat;
 
@@ -17,7 +19,19 @@ public class SystemCallProvider extends ContentProvider {
 
     @Override
     public boolean onCreate() {
-        return initSystem();
+        try {
+            return initSystem();
+        } catch (Throwable t) {
+            // startup() 抛异常会让 provider 安装失败，
+            // 分身进程就永远拿不到 binder（表现为启动卡住/黑屏），必须兜住
+            Slog.e(TAG, "initSystem failed: " + t);
+            t.printStackTrace();
+            try {
+                BlackBoxCore.get().recordEngineError("SystemCallProvider startup failed: " + t);
+            } catch (Throwable ignored) {
+            }
+            return true;
+        }
     }
 
     private boolean initSystem() {
@@ -33,7 +47,14 @@ public class SystemCallProvider extends ContentProvider {
             Bundle bundle = new Bundle();
             if (extras != null) {
                 String name = extras.getString("_B_|_server_name_");
-                BundleCompat.putBinder(bundle, "_B_|_server_", ServiceManager.getService(name));
+                IBinder binder = null;
+                try {
+                    binder = ServiceManager.getService(name);
+                } catch (Throwable t) {
+                    Slog.e(TAG, "getService(" + name + ") failed: " + t);
+                    BlackBoxCore.get().recordEngineError("VM getService(" + name + ") failed: " + t);
+                }
+                BundleCompat.putBinder(bundle, "_B_|_server_", binder);
             }
             return bundle;
         }

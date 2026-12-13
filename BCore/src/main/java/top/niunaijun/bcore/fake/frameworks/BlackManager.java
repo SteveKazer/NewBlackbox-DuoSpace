@@ -2,7 +2,6 @@ package top.niunaijun.bcore.fake.frameworks;
 
 import android.os.IBinder;
 import android.os.IInterface;
-import android.os.SystemClock;
 
 import java.lang.reflect.ParameterizedType;
 
@@ -13,63 +12,52 @@ import top.niunaijun.bcore.utils.Slog;
 public abstract class BlackManager<Service extends IInterface> {
     public static final String TAG = "BlackManager";
 
-    /**
-     * 服务 binder 获取超时。
-     * server 进程(:black)被系统回收后重启需要时间，期间 client 进程取不到 binder，
-     * 若直接返回 null 会在调用点触发 NPE（onActivityCreated / isXPEnable 等）。
-     * 这里改为阻塞等待，最多 {@link #SERVICE_WAIT_TIMEOUT} 毫秒。
-     */
-    private static final long SERVICE_WAIT_TIMEOUT = 5000L;
-    private static final long SERVICE_RETRY_INTERVAL = 150L;
-
     private Service mService;
 
     protected abstract String getServiceName();
 
+    /**
+     * 获取 server 进程(:black)提供的服务。
+     *
+     * <p>server 进程被系统回收后 provider 会短暂不可达。此时直接返回 null 会让调用点 NPE
+     * （onActivityCreated / isXPEnable 等）；而每个调用点各自阻塞重试又会把主线程拖死
+     * （表现为分身启动卡住黑屏）。因此重试与冷却统一收敛到
+     * {@link BlackBoxCore#ensureServerAlive()}，进程内共享一次探测。
+     */
     public Service getService() {
         if (mService != null && mService.asBinder().pingBinder() && mService.asBinder().isBinderAlive()) {
             return mService;
         }
 
-        long deadline = SystemClock.uptimeMillis() + SERVICE_WAIT_TIMEOUT;
-        int attempt = 0;
-        do {
-            attempt++;
+        try {
+            IBinder binder = BlackBoxCore.get().getService(getServiceName());
+            if (binder == null) {
+                return null;
+            }
+            Service service = Reflector.on(getTClass().getName() + "$Stub")
+                    .staticMethod("asInterface", IBinder.class).callWithClass(binder);
+            if (service == null) {
+                return null;
+            }
+            mService = service;
             try {
-                IBinder binder = BlackBoxCore.get().getService(getServiceName());
-                if (binder != null) {
-                    Service service = Reflector.on(getTClass().getName() + "$Stub")
-                            .staticMethod("asInterface", IBinder.class).callWithClass(binder);
-                    if (service != null) {
-                        mService = service;
+                mService.asBinder().linkToDeath(new IBinder.DeathRecipient() {
+                    @Override
+                    public void binderDied() {
                         try {
-                            mService.asBinder().linkToDeath(new IBinder.DeathRecipient() {
-                                @Override
-                                public void binderDied() {
-                                    try {
-                                        mService.asBinder().unlinkToDeath(this, 0);
-                                    } catch (Throwable ignored) {
-                                    }
-                                    mService = null;
-                                }
-                            }, 0);
+                            mService.asBinder().unlinkToDeath(this, 0);
                         } catch (Throwable ignored) {
-                        }
-                        if (mService.asBinder().pingBinder()) {
-                            return mService;
                         }
                         mService = null;
                     }
-                }
-            } catch (Throwable e) {
-                Slog.d(TAG, "getService(" + getServiceName() + ") attempt " + attempt + " failed: " + e);
+                }, 0);
+            } catch (Throwable ignored) {
             }
-            SystemClock.sleep(SERVICE_RETRY_INTERVAL);
-        } while (SystemClock.uptimeMillis() < deadline);
-
-        Slog.d(TAG, "getService(" + getServiceName() + ") timeout after " + attempt + " attempts");
-        BlackBoxCore.get().recordEngineError("getService(" + getServiceName() + ") timeout, attempts=" + attempt);
-        return null;
+            return mService;
+        } catch (Throwable e) {
+            Slog.d(TAG, "getService(" + getServiceName() + ") failed: " + e);
+            return null;
+        }
     }
 
     private Class<Service> getTClass() {

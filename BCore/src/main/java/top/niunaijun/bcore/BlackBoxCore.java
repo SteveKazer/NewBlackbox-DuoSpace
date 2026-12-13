@@ -63,10 +63,20 @@ import top.niunaijun.bcore.utils.provider.ProviderCall;
 public class BlackBoxCore extends ClientConfiguration {
     public static final String TAG = "BlackBoxCore";
 
+    /** server 探测最长耗时 */
+    private static final long SERVER_PROBE_TIMEOUT = 4000L;
+    /** server 不可达后的冷却期（期间快速失败，不再阻塞主线程） */
+    private static final long SERVER_COOLDOWN = 3000L;
+
     private static final BlackBoxCore sBlackBoxCore = new BlackBoxCore();
     private static Context sContext;
     private ProcessType mProcessType;
     private final Map<String, IBinder> mServices = new HashMap<>();
+    /** server 进程(:black)可达性状态（进程内共享） */
+    private volatile boolean mServerAlive = false;
+    private volatile long mServerRetryAt = 0L;
+    private final java.util.concurrent.atomic.AtomicBoolean mServerProbe =
+            new java.util.concurrent.atomic.AtomicBoolean(false);
     private Thread.UncaughtExceptionHandler mExceptionHandler;
     private ClientConfiguration mClientConfiguration;
     private final List<AppLifecycleCallback> mAppLifecycleCallbacks = new ArrayList<>();
@@ -156,15 +166,19 @@ public class BlackBoxCore extends ClientConfiguration {
             xcrash.XCrash.init(context);
             HookManager.get().init();
         }
+        recordEngineDebug("boot", "attachBaseContext process=" + processName + " type=" + mProcessType);
     }
 
     public void doCreate() {
+        long start = android.os.SystemClock.uptimeMillis();
         if (isBlackProcess()) {
             ContentProviderDelegate.init();
         }
         if (!isServerProcess()) {
             ServiceManager.initBlackManager();
         }
+        recordEngineDebug("boot", "doCreate type=" + mProcessType + " cost="
+                + (android.os.SystemClock.uptimeMillis() - start) + "ms serverAlive=" + mServerAlive);
     }
 
     public static Object mainThread() {
@@ -351,24 +365,91 @@ public class BlackBoxCore extends ClientConfiguration {
             return binder;
         }
 
+        // server 进程(:black)不可达时快速失败：探测是进程级共享的，
+        // 否则每个调用点各自阻塞重试会把主线程拖死（表现为启动卡住黑屏）
+        if (!ensureServerAlive()) {
+            return null;
+        }
+
         Bundle bundle = new Bundle();
         bundle.putString("_B_|_server_name_", name);
         Bundle vm = ProviderCall.callSafely(ProxyManifest.getBindProvider(), "VM", null, bundle);
         if (vm == null) {
-            // server 进程(:black)未就绪或已被回收，provider 无法应答。
+            // server 进程未就绪或已被回收，provider 无法应答。
             // 不缓存 null，否则后续调用会一直命中坏缓存。
             Slog.d(TAG, "getService: provider reply null for " + name);
             recordEngineError("getService(" + name + "): provider reply null");
+            mServerAlive = false;
+            mServerRetryAt = android.os.SystemClock.uptimeMillis() + SERVER_COOLDOWN;
             return null;
         }
         IBinder newBinder = BundleCompat.getBinder(vm, "_B_|_server_");
         if (newBinder == null) {
             Slog.d(TAG, "getService: binder null for " + name);
             recordEngineError("getService(" + name + "): binder null in reply");
+            mServerAlive = false;
+            mServerRetryAt = android.os.SystemClock.uptimeMillis() + SERVER_COOLDOWN;
             return null;
         }
         mServices.put(name, newBinder);
         return newBinder;
+    }
+
+    /**
+     * server 进程(:black)可达性探测。
+     * 整个进程共享一次探测，避免每个服务调用都各自阻塞等待。
+     */
+    public boolean ensureServerAlive() {
+        if (mServerAlive) {
+            return true;
+        }
+        long now = android.os.SystemClock.uptimeMillis();
+        if (now < mServerRetryAt) {
+            // 冷却期：已知 server 不可达，快速失败
+            return false;
+        }
+        if (!mServerProbe.compareAndSet(false, true)) {
+            // 其它线程正在探测，最多等 4 秒
+            for (int i = 0; i < 40; i++) {
+                android.os.SystemClock.sleep(100);
+                if (mServerAlive) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        try {
+            long deadline = android.os.SystemClock.uptimeMillis() + SERVER_PROBE_TIMEOUT;
+            while (android.os.SystemClock.uptimeMillis() < deadline) {
+                IBinder probe = probeServer();
+                if (probe != null) {
+                    mServerAlive = true;
+                    recordEngineDebug("server", "server alive");
+                    return true;
+                }
+                android.os.SystemClock.sleep(250);
+            }
+            mServerAlive = false;
+            mServerRetryAt = android.os.SystemClock.uptimeMillis() + SERVER_COOLDOWN;
+            recordEngineError("server(:black) unreachable, cooldown " + SERVER_COOLDOWN + "ms");
+            return false;
+        } finally {
+            mServerProbe.set(false);
+        }
+    }
+
+    private IBinder probeServer() {
+        try {
+            Bundle bundle = new Bundle();
+            bundle.putString("_B_|_server_name_", ServiceManager.ACTIVITY_MANAGER);
+            Bundle vm = ProviderCall.callSafely(ProxyManifest.getBindProvider(), "VM", null, bundle, 1);
+            if (vm == null) {
+                return null;
+            }
+            return BundleCompat.getBinder(vm, "_B_|_server_");
+        } catch (Throwable t) {
+            return null;
+        }
     }
 
     /**
@@ -383,6 +464,32 @@ public class BlackBoxCore extends ClientConfiguration {
             }
             File file = new File(dir, "engine-error.log");
             String line = System.currentTimeMillis() + " [" + getProcessNameSafe() + "] " + message + "\n";
+            java.io.FileOutputStream fos = new java.io.FileOutputStream(file, true);
+            try {
+                fos.write(line.getBytes("UTF-8"));
+            } finally {
+                fos.close();
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /**
+     * 引擎调试日志：定位链路等高频事件用它做可观测性，
+     * 与 engine-error.log 分开，避免高频日志淹没关键错误。
+     */
+    public void recordEngineDebug(String tag, String message) {
+        try {
+            File dir = BEnvironment.getSystemDir();
+            if (!dir.exists() && !dir.mkdirs()) {
+                return;
+            }
+            File file = new File(dir, "engine-debug.log");
+            if (file.exists() && file.length() > 256 * 1024) {
+                // 体积控制：超过 256KB 重写
+                file.delete();
+            }
+            String line = System.currentTimeMillis() + " [" + getProcessNameSafe() + "/" + tag + "] " + message + "\n";
             java.io.FileOutputStream fos = new java.io.FileOutputStream(file, true);
             try {
                 fos.write(line.getBytes("UTF-8"));

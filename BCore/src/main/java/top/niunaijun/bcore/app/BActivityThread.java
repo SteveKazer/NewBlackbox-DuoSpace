@@ -262,11 +262,17 @@ public class BActivityThread extends IBActivityThread.Stub {
     public synchronized void handleBindApplication(String packageName, String processName) {
         if (isInit())
             return;
+        long t0 = android.os.SystemClock.uptimeMillis();
         try {
             CrashHandler.create();
         } catch (Throwable ignored) { }
 
         PackageInfo packageInfo = BlackBoxCore.getBPackageManager().getPackageInfo(packageName, PackageManager.GET_PROVIDERS, BActivityThread.getUserId());
+        if (packageInfo == null) {
+            BlackBoxCore.get().recordEngineError("handleBindApplication: packageInfo null for " + packageName);
+            return;
+        }
+        long t1 = android.os.SystemClock.uptimeMillis();
         ApplicationInfo applicationInfo = packageInfo.applicationInfo;
         if (packageInfo.providers == null) {
             packageInfo.providers = new ProviderInfo[]{};
@@ -302,9 +308,12 @@ public class BActivityThread extends IBActivityThread.Stub {
             Compatibility.setTargetSdkVersion.call(applicationInfo.targetSdkVersion);
         }
 
+        long tNative = android.os.SystemClock.uptimeMillis();
         NativeCore.init(Build.VERSION.SDK_INT);
         assert packageContext != null;
         IOCore.get().enableRedirect(packageContext);
+        BlackBoxCore.get().recordEngineDebug("bind", "native init cost="
+                + (android.os.SystemClock.uptimeMillis() - tNative) + "ms, pkgInfo cost=" + (t1 - t0) + "ms");
 
         AppBindData bindData = new AppBindData();
         bindData.appInfo = applicationInfo;
@@ -325,7 +334,10 @@ public class BActivityThread extends IBActivityThread.Stub {
         Application application;
         try {
             onBeforeCreateApplication(packageName, processName, packageContext);
+            long tApp = android.os.SystemClock.uptimeMillis();
             application = makeApplicationSafe(loadedApk);
+            BlackBoxCore.get().recordEngineDebug("bind", "makeApplication cost="
+                    + (android.os.SystemClock.uptimeMillis() - tApp) + "ms pkg=" + packageName);
 
             mInitialApplication = application;
             ActivityThread.mInitialApplication.set(BlackBoxCore.mainThread(), mInitialApplication);
