@@ -325,7 +325,7 @@ public class BActivityThread extends IBActivityThread.Stub {
         Application application;
         try {
             onBeforeCreateApplication(packageName, processName, packageContext);
-            application = LoadedApk.makeApplication.call(loadedApk, false, null);
+            application = makeApplicationSafe(loadedApk);
 
             mInitialApplication = application;
             ActivityThread.mInitialApplication.set(BlackBoxCore.mainThread(), mInitialApplication);
@@ -353,6 +353,43 @@ public class BActivityThread extends IBActivityThread.Stub {
             e.printStackTrace();
             throw new RuntimeException("Unable to makeApplication", e);
         }
+    }
+
+    /**
+     * makeApplication 的安全调用。
+     * Reflector.MethodWrapper.call 会吞掉一切异常并返回 null，导致这里拿到 null
+     * 后在 callApplicationOnCreate 里抛出误导性的 "Application.onCreate() NPE"，
+     * 真实的失败原因（类加载失败、ContextImpl 创建失败等）被完全掩盖。
+     * 拿到 null 时用原始反射重试：方法查找失败→修复；真实异常→原样抛出进崩溃日志。
+     */
+    private static Application makeApplicationSafe(Object loadedApk) {
+        Application app = LoadedApk.makeApplication.call(loadedApk, false, null);
+        if (app != null) {
+            return app;
+        }
+        java.lang.reflect.Method method = null;
+        for (Class<?> c = loadedApk.getClass(); c != null && c != Object.class; c = c.getSuperclass()) {
+            try {
+                method = c.getDeclaredMethod("makeApplication", boolean.class, android.app.Instrumentation.class);
+                method.setAccessible(true);
+                break;
+            } catch (NoSuchMethodException ignored) { }
+        }
+        if (method == null) {
+            throw new IllegalStateException("makeApplication: LoadedApk.makeApplication not found on " + loadedApk.getClass().getName());
+        }
+        try {
+            app = (Application) method.invoke(loadedApk, false, null);
+        } catch (java.lang.reflect.InvocationTargetException e) {
+            Throwable real = e.getCause() != null ? e.getCause() : e;
+            throw new RuntimeException("makeApplication failed: " + real, real);
+        } catch (Throwable t) {
+            throw new RuntimeException("makeApplication failed: " + t, t);
+        }
+        if (app == null) {
+            throw new IllegalStateException("makeApplication returned null without exception");
+        }
+        return app;
     }
 
     public static Context createPackageContext(ApplicationInfo info) {
