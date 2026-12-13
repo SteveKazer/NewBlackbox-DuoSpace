@@ -81,6 +81,10 @@ public class BLocationManagerService extends IBLocationManagerService.Stub imple
             getOrCreateConfig(userId, pkg).pattern = pattern;
             save();
         }
+        // 关闭虚拟定位时同步清掉本地存储，避免 server 重启后残留旧定位
+        if (pattern == BLocationManager.CLOSE_MODE) {
+            BLocationStore.remove(userId, pkg);
+        }
     }
 
     @Override
@@ -178,6 +182,10 @@ public class BLocationManagerService extends IBLocationManagerService.Stub imple
         synchronized (mLocationConfigs) {
             getOrCreateConfig(userId, pkg).location = location;
             save();
+        }
+        // 同时写本地存储：server IPC 不可用时分身进程仍能取到定位
+        if (location != null) {
+            BLocationStore.put(userId, pkg, location.getLatitude(), location.getLongitude());
         }
     }
 

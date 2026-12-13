@@ -354,11 +354,51 @@ public class BlackBoxCore extends ClientConfiguration {
         Bundle bundle = new Bundle();
         bundle.putString("_B_|_server_name_", name);
         Bundle vm = ProviderCall.callSafely(ProxyManifest.getBindProvider(), "VM", null, bundle);
-        binder = BundleCompat.getBinder(vm, "_B_|_server_");
+        if (vm == null) {
+            // server 进程(:black)未就绪或已被回收，provider 无法应答。
+            // 不缓存 null，否则后续调用会一直命中坏缓存。
+            Slog.d(TAG, "getService: provider reply null for " + name);
+            recordEngineError("getService(" + name + "): provider reply null");
+            return null;
+        }
+        IBinder newBinder = BundleCompat.getBinder(vm, "_B_|_server_");
+        if (newBinder == null) {
+            Slog.d(TAG, "getService: binder null for " + name);
+            recordEngineError("getService(" + name + "): binder null in reply");
+            return null;
+        }
+        mServices.put(name, newBinder);
+        return newBinder;
+    }
 
-        Slog.d(TAG, "getService: " + name + ", " + binder);
-        mServices.put(name, binder);
-        return binder;
+    /**
+     * 引擎侧故障诊断：写入宿主 App 数据目录，宿主可在设置页展示。
+     * 分身进程与 server 进程共享同一份文件。
+     */
+    public void recordEngineError(String message) {
+        try {
+            File dir = BEnvironment.getSystemDir();
+            if (!dir.exists() && !dir.mkdirs()) {
+                return;
+            }
+            File file = new File(dir, "engine-error.log");
+            String line = System.currentTimeMillis() + " [" + getProcessNameSafe() + "] " + message + "\n";
+            java.io.FileOutputStream fos = new java.io.FileOutputStream(file, true);
+            try {
+                fos.write(line.getBytes("UTF-8"));
+            } finally {
+                fos.close();
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static String getProcessNameSafe() {
+        try {
+            return getProcessName(getContext());
+        } catch (Throwable e) {
+            return "unknown";
+        }
     }
 
     /**

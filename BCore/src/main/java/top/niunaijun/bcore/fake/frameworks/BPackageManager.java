@@ -213,32 +213,44 @@ public class BPackageManager extends BlackManager<IBPackageManagerService> {
 
     public void clearPackage(String packageName, int userId) {
         try {
-            getService().clearPackage(packageName, userId);
-        } catch (RemoteException e) {
+            IBPackageManagerService service = getService();
+            if (service != null) {
+                service.clearPackage(packageName, userId);
+            }
+        } catch (Throwable e) {
             e.printStackTrace();
         }
     }
 
     public void stopPackage(String packageName, int userId) {
         try {
-            getService().stopPackage(packageName, userId);
-        } catch (RemoteException e) {
+            IBPackageManagerService service = getService();
+            if (service != null) {
+                service.stopPackage(packageName, userId);
+            }
+        } catch (Throwable e) {
             e.printStackTrace();
         }
     }
 
     public void uninstallPackageAsUser(String packageName, int userId) {
         try {
-            getService().uninstallPackageAsUser(packageName, userId);
-        } catch (RemoteException e) {
+            IBPackageManagerService service = getService();
+            if (service != null) {
+                service.uninstallPackageAsUser(packageName, userId);
+            }
+        } catch (Throwable e) {
             e.printStackTrace();
         }
     }
 
     public void uninstallPackage(String packageName) {
         try {
-            getService().uninstallPackage(packageName);
-        } catch (RemoteException e) {
+            IBPackageManagerService service = getService();
+            if (service != null) {
+                service.uninstallPackage(packageName);
+            }
+        } catch (Throwable e) {
             e.printStackTrace();
         }
     }

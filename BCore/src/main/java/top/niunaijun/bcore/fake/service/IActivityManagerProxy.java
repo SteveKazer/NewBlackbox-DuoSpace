@@ -128,6 +128,13 @@ public class IActivityManagerProxy extends ClassInvocationStub {
                     IBinder providerBinder = null;
                     if (BActivityThread.getAppPid() != -1 && providerInfo != null) {
                         AppConfig appConfig = BlackBoxCore.getBActivityManager().initProcess(providerInfo.packageName, providerInfo.processName, BActivityThread.getUserId());
+                        if (appConfig == null) {
+                            // server 进程不可用时 initProcess 会失败，这里直接返回，
+                            // 不能继续解引用，否则分身应用在取 ContentProvider 时崩溃
+                            Slog.d(TAG, "initProcess returned null for " + providerInfo.packageName);
+                            BlackBoxCore.get().recordEngineError("initProcess null: " + providerInfo.packageName);
+                            return null;
+                        }
                         if (appConfig.bPID != BActivityThread.getAppPid()) {
                             providerBinder = BlackBoxCore.getBActivityManager().acquireContentProviderClient(providerInfo);
                         }

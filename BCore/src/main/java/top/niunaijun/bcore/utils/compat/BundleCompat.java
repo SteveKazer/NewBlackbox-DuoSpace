@@ -7,6 +7,10 @@ import android.os.IBinder;
 
 public class BundleCompat {
     public static IBinder getBinder(Bundle bundle, String key) {
+        if (bundle == null) {
+            // provider 未应答时 bundle 为 null，直接解引用会 NPE
+            return null;
+        }
         if (Build.VERSION.SDK_INT >= 18) {
             return bundle.getBinder(key);
         }

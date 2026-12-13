@@ -179,10 +179,24 @@ public class BProcessManagerService implements ISystemService {
         AppConfig appConfig = record.getClientConfig();
         Bundle bundle = new Bundle();
         bundle.putParcelable(AppConfig.KEY, appConfig);
-        Bundle init = ProviderCall.callSafely(record.getProviderAuthority(), "_Black_|_init_process_", null, bundle);
+        // 分身进程刚起来时 server 侧 provider 可能尚未就绪，这里重试几次
+        Bundle init = null;
+        for (int i = 0; i < 3 && init == null; i++) {
+            if (i > 0) {
+                try {
+                    Thread.sleep(300);
+                } catch (InterruptedException ignored) {
+                }
+            }
+            init = ProviderCall.callSafely(record.getProviderAuthority(), "_Black_|_init_process_", null, bundle);
+            if (init == null) {
+                Slog.d(TAG, "initAppProcessL: provider no reply, retry " + i);
+            }
+        }
 
         IBinder appThread = BundleCompat.getBinder(init, "_Black_|_client_");
         if (appThread == null || !appThread.isBinderAlive()) {
+            BlackBoxCore.get().recordEngineError("initProcess failed: " + record.processName);
             return false;
         }
 

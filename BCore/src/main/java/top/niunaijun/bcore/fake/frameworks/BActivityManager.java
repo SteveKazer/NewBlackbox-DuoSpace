@@ -40,24 +40,33 @@ public class BActivityManager extends BlackManager<IBActivityManagerService> {
 
     public void restartProcess(String packageName, String processName, int userId) {
         try {
-            getService().restartProcess(packageName, processName, userId);
-        } catch (RemoteException e) {
+            IBActivityManagerService service = getService();
+            if (service != null) {
+                service.restartProcess(packageName, processName, userId);
+            }
+        } catch (Throwable e) {
             e.printStackTrace();
         }
     }
 
     public void startActivity(Intent intent, int userId) {
         try {
-            getService().startActivity(intent, userId);
-        } catch (RemoteException e) {
+            IBActivityManagerService service = getService();
+            if (service != null) {
+                service.startActivity(intent, userId);
+            }
+        } catch (Throwable e) {
             e.printStackTrace();
         }
     }
 
     public void startActivityAms(int userId, Intent intent, String resolvedType, IBinder resultTo, String resultWho, int requestCode, int flags, Bundle options) {
         try {
-            getService().startActivityAms(userId, intent, resolvedType, resultTo, resultWho, requestCode, flags, options);
-        } catch (RemoteException e) {
+            IBActivityManagerService service = getService();
+            if (service != null) {
+                service.startActivityAms(userId, intent, resolvedType, resultTo, resultWho, requestCode, flags, options);
+            }
+        } catch (Throwable e) {
             e.printStackTrace();
         }
     }
@@ -100,16 +109,22 @@ public class BActivityManager extends BlackManager<IBActivityManagerService> {
 
     public void unbindService(IBinder binder, int userId) {
         try {
-            getService().unbindService(binder, userId);
-        } catch (RemoteException e) {
+            IBActivityManagerService service = getService();
+            if (service != null) {
+                service.unbindService(binder, userId);
+            }
+        } catch (Throwable e) {
             e.printStackTrace();
         }
     }
 
     public void stopServiceToken(ComponentName componentName, IBinder token, int userId) {
         try {
-            getService().stopServiceToken(componentName, token, userId);
-        } catch (RemoteException e) {
+            IBActivityManagerService service = getService();
+            if (service != null) {
+                service.stopServiceToken(componentName, token, userId);
+            }
+        } catch (Throwable e) {
             e.printStackTrace();
         }
     }
@@ -125,8 +140,11 @@ public class BActivityManager extends BlackManager<IBActivityManagerService> {
 
     public void onServiceDestroy(Intent proxyIntent, int userId) {
         try {
-            getService().onServiceDestroy(proxyIntent, userId);
-        } catch (RemoteException e) {
+            IBActivityManagerService service = getService();
+            if (service != null) {
+                service.onServiceDestroy(proxyIntent, userId);
+            }
+        } catch (Throwable e) {
             e.printStackTrace();
         }
     }
@@ -160,8 +178,11 @@ public class BActivityManager extends BlackManager<IBActivityManagerService> {
 
     public void onActivityCreated(int taskId, IBinder token, String activityToken) {
         try {
-            getService().onActivityCreated(taskId, token, activityToken);
-        } catch (RemoteException e) {
+            IBActivityManagerService service = getService();
+            if (service != null) {
+                service.onActivityCreated(taskId, token, activityToken);
+            }
+        } catch (Throwable e) {
             e.printStackTrace();
         }
     }
@@ -178,24 +199,33 @@ public class BActivityManager extends BlackManager<IBActivityManagerService> {
         } catch (Throwable ignored) { }
 
         try {
-            getService().onActivityResumed(token);
-        } catch (RemoteException e) {
+            IBActivityManagerService service = getService();
+            if (service != null) {
+                service.onActivityResumed(token);
+            }
+        } catch (Throwable e) {
             e.printStackTrace();
         }
     }
 
     public void onActivityDestroyed(IBinder token) {
         try {
-            getService().onActivityDestroyed(token);
-        } catch (RemoteException e) {
+            IBActivityManagerService service = getService();
+            if (service != null) {
+                service.onActivityDestroyed(token);
+            }
+        } catch (Throwable e) {
             e.printStackTrace();
         }
     }
 
     public void onFinishActivity(IBinder token) {
         try {
-            getService().onFinishActivity(token);
-        } catch (RemoteException e) {
+            IBActivityManagerService service = getService();
+            if (service != null) {
+                service.onFinishActivity(token);
+            }
+        } catch (Throwable e) {
             e.printStackTrace();
         }
     }
@@ -224,8 +254,11 @@ public class BActivityManager extends BlackManager<IBActivityManagerService> {
 
     public void finishBroadcast(PendingResultData data) {
         try {
-            getService().finishBroadcast(data);
-        } catch (RemoteException e) {
+            IBActivityManagerService service = getService();
+            if (service != null) {
+                service.finishBroadcast(data);
+            }
+        } catch (Throwable e) {
             e.printStackTrace();
         }
     }
@@ -250,8 +283,11 @@ public class BActivityManager extends BlackManager<IBActivityManagerService> {
 
     public void getIntentSender(IBinder target, String packageName, int uid) {
         try {
-            getService().getIntentSender(target, packageName, uid, BActivityThread.getUserId());
-        } catch (RemoteException e) {
+            IBActivityManagerService service = getService();
+            if (service != null) {
+                service.getIntentSender(target, packageName, uid, BActivityThread.getUserId());
+            }
+        } catch (Throwable e) {
             e.printStackTrace();
         }
     }

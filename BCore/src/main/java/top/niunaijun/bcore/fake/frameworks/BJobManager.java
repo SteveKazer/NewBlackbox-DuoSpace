@@ -40,8 +40,11 @@ public class BJobManager extends BlackManager<IBJobManagerService> {
 
     public void cancelAll(String processName) {
         try {
-            getService().cancelAll(processName, BActivityThread.getUserId());
-        } catch (RemoteException e) {
+            IBJobManagerService service = getService();
+            if (service != null) {
+                service.cancelAll(processName, BActivityThread.getUserId());
+            }
+        } catch (Throwable e) {
             e.printStackTrace();
         }
     }

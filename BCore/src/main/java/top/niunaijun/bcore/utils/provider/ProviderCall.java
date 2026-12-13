@@ -11,7 +11,9 @@ public class ProviderCall {
     public static Bundle callSafely(String authority, String methodName, String arg, Bundle bundle) {
         try {
             return call(authority, BlackBoxCore.getContext(), methodName, arg, bundle, 5);
-        } catch (IllegalAccessException e) {
+        } catch (Throwable e) {
+            // 捕获所有异常：server 进程重启窗口内 provider 会抛各种 RuntimeException，
+            // 这里吞掉返回 null，由上层做重试，而不是让异常冒泡打断分身启动
             e.printStackTrace();
         }
         return null;

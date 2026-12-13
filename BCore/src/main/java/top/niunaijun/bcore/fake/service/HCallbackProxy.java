@@ -157,7 +157,14 @@ public class HCallbackProxy implements IInjectHook, Handler.Callback {
             }
 
             int taskId = IActivityManager.getTaskForActivity.call(ActivityManagerNative.getDefault.call(), token, false);
-            BlackBoxCore.getBActivityManager().onActivityCreated(taskId, token, stubRecord.mActivityToken);
+            // server 进程未就绪时 getService() 可能返回 null，
+            // 这里不能让它把整个启动流程带崩（onActivityCreated 失败会导致分身黑屏/秒退）
+            try {
+                BlackBoxCore.getBActivityManager().onActivityCreated(taskId, token, stubRecord.mActivityToken);
+            } catch (Throwable t) {
+                Slog.d(TAG, "onActivityCreated failed: " + t);
+                BlackBoxCore.get().recordEngineError("onActivityCreated failed: " + t);
+            }
 
             if (Build.VERSION.SDK_INT == Build.VERSION_CODES.S || (Build.VERSION.SDK_INT == Build.VERSION_CODES.R && Build.VERSION.PREVIEW_SDK_INT == 1)) {
                 Object record = ActivityThread.getLaunchingActivity.call(BlackBoxCore.mainThread(), token);

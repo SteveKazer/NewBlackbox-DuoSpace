@@ -23,6 +23,9 @@ public class ContentProviderCompat {
             return client.call(method, arg, extras);
         } catch (RemoteException e) {
             throw new IllegalAccessException(e.getMessage());
+        } catch (RuntimeException e) {
+            // provider 进程在调用瞬间死亡（DeadObjectException）
+            throw new IllegalAccessException(e.getMessage());
         } finally {
             releaseQuietly(client);
         }
@@ -35,6 +38,10 @@ public class ContentProviderCompat {
             }
             return context.getContentResolver().acquireContentProviderClient(uri);
         } catch (SecurityException e) {
+            e.printStackTrace();
+        } catch (Throwable e) {
+            // IllegalArgumentException("Unknown URL") / DeadObjectException 等：
+            // server 进程正在重启时会出现，必须吞掉让上层重试，否则整条链路断掉
             e.printStackTrace();
         }
         return null;
