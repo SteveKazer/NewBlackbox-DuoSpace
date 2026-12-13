@@ -19,6 +19,7 @@ import java.util.Set;
 import top.niunaijun.bcore.BlackBoxCore;
 import top.niunaijun.bcore.app.BActivityThread;
 import top.niunaijun.bcore.core.env.BEnvironment;
+import top.niunaijun.bcore.core.system.ProcFileSpoof;
 import top.niunaijun.bcore.utils.FileUtils;
 import top.niunaijun.bcore.utils.TrieTree;
 
@@ -175,13 +176,8 @@ public class IOCore {
     }
 
     private void proc(Map<String, String> rule) {
-        int appPid = BActivityThread.getAppPid();
-        int pid = Process.myPid();
-        String selfProc = "/proc/self/";
-        String proc = "/proc/" + pid + "/";
-
-        String cmdline = new File(BEnvironment.getProcDir(appPid), "cmdline").getAbsolutePath();
-        rule.put(proc + "cmdline", cmdline);
-        rule.put(selfProc + "cmdline", cmdline);
+        // M1: /proc/self/{cmdline,environ,status,maps} 虚拟身份伪装。
+        // 生成伪文件并注册重定向规则（此时规则尚未生效，读真实 /proc 不会被拦截）。
+        ProcFileSpoof.install(BEnvironment.getProcDir(BActivityThread.getAppPid()), rule);
     }
 }
