@@ -13,6 +13,8 @@ import androidx.annotation.NonNull;
 
 import java.lang.reflect.Proxy;
 import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import black.android.app.ActivityClient;
@@ -33,6 +35,17 @@ public class HCallbackProxy implements IInjectHook, Handler.Callback {
     public static final String TAG = "HCallbackProxy";
     private Handler.Callback mOtherCallback;
     private final AtomicBoolean mBeing = new AtomicBoolean(false);
+
+    /**
+     * stub 准备阶段的消息重入计数。
+     *
+     * <p>server(:black) 不可达时 restartProcess 会静默失败，getAppConfig() 一直为 null，
+     * 若无条件 return true，handleMessage 会把同一条 LAUNCH 消息插回队首，
+     * 每 2ms 一次无限循环，直接把主线程饿死（表现为所有分身应用网络回调卡住、
+     * 界面"网络错误"）。这里限制每个 token 最多重入 3 次。
+     */
+    private static final int MAX_STUB_RETRY = 3;
+    private final Map<IBinder, Integer> mStubRetryCount = new WeakHashMap<>();
 
     private Handler.Callback getHCallback() {
         return black.android.os.Handler.mCallback.get(getH());
@@ -137,6 +150,22 @@ public class HCallbackProxy implements IInjectHook, Handler.Callback {
         ActivityInfo activityInfo = stubRecord.mActivityInfo;
         if (activityInfo != null) {
             if (BActivityThread.getAppConfig() == null) {
+                // 防死循环：同一 token 重入超过上限就放弃，
+                // 让消息正常下发给 App，而不是永远插队首饿死主线程
+                int retry = 0;
+                if (token != null) {
+                    retry = mStubRetryCount.containsKey(token) ? mStubRetryCount.get(token) : 0;
+                    if (retry >= MAX_STUB_RETRY) {
+                        Slog.d(TAG, "stub retry exceeded (" + retry + ") for " + activityInfo.packageName
+                                + ", fallback to normal launch");
+                        BlackBoxCore.get().recordEngineError("stub retry exceeded for " + activityInfo.packageName
+                                + " — server(:black) likely down");
+                        mStubRetryCount.remove(token);
+                        return false;
+                    }
+                    mStubRetryCount.put(token, retry + 1);
+                }
+
                 BlackBoxCore.getBActivityManager().restartProcess(activityInfo.packageName, activityInfo.processName, stubRecord.mUserId);
 
                 Intent launchIntentForPackage = BlackBoxCore.getBPackageManager().getLaunchIntentForPackage(activityInfo.packageName, stubRecord.mUserId);
@@ -150,12 +179,27 @@ public class HCallbackProxy implements IInjectHook, Handler.Callback {
                     ActivityThread.ActivityClientRecord.activityInfo.set(r, activityInfo);
                 }
                 BlackBoxCore.get().recordEngineDebug("launch", "stub prepared pkg=" + activityInfo.packageName
+                        + " retry=" + retry
                         + " cost=" + (android.os.SystemClock.uptimeMillis() - start) + "ms");
                 return true;
             }
 
             if (!BActivityThread.currentActivityThread().isInit()) {
-                BlackBoxCore.get().recordEngineDebug("launch", "bindApplication " + activityInfo.packageName);
+                // 同样防死循环：bindApplication 依赖 server，server 挂了会反复失败
+                int retry = 0;
+                if (token != null) {
+                    retry = mStubRetryCount.containsKey(token) ? mStubRetryCount.get(token) : 0;
+                    if (retry >= MAX_STUB_RETRY) {
+                        Slog.d(TAG, "bindApplication retry exceeded (" + retry + ") for " + activityInfo.packageName);
+                        BlackBoxCore.get().recordEngineError("bindApplication retry exceeded for "
+                                + activityInfo.packageName + " — server(:black) likely down");
+                        mStubRetryCount.remove(token);
+                        return false;
+                    }
+                    mStubRetryCount.put(token, retry + 1);
+                }
+                BlackBoxCore.get().recordEngineDebug("launch", "bindApplication " + activityInfo.packageName
+                        + " retry=" + retry);
                 BActivityThread.currentActivityThread().bindApplication(activityInfo.packageName, activityInfo.processName);
                 return true;
             }
