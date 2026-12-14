@@ -629,6 +629,39 @@ public class IActivityManagerProxy extends ClassInvocationStub {
             if (permission.equals(Manifest.permission.ACCOUNT_MANAGER) || permission.equals(Manifest.permission.SEND_SMS)) {
                 return PackageManager.PERMISSION_GRANTED;
             }
+            // 移植自 ALEX5402/NewBlackbox：网络权限必须显式放行。
+            // 虚拟应用以宿主 uid 运行，部分路径（WebView/OkHttp/权限缓存）查 INTERNET 时
+            // 走到真实 AMS，判定失败会导致应用报"网络错误"（DeepSeek 即如此）。
+            if (isNetworkPermission(permission)) {
+                Slog.d(TAG, "checkPermission: grant network permission " + permission);
+                return PackageManager.PERMISSION_GRANTED;
+            }
+            return method.invoke(who, args);
+        }
+
+        private static boolean isNetworkPermission(String permission) {
+            if (permission == null) {
+                return false;
+            }
+            return permission.equals(Manifest.permission.INTERNET)
+                    || permission.equals(Manifest.permission.ACCESS_NETWORK_STATE)
+                    || permission.equals(Manifest.permission.ACCESS_WIFI_STATE)
+                    || permission.equals(Manifest.permission.CHANGE_NETWORK_STATE)
+                    || permission.equals(Manifest.permission.CHANGE_WIFI_STATE)
+                    || permission.equals(Manifest.permission.CHANGE_WIFI_MULTICAST_STATE);
+        }
+    }
+
+    /** Android 12+ 新增的网络权限检查接口，同样放行。 */
+    @ProxyMethod("checkPermissionForDevice")
+    public static class CheckPermissionForDevice extends MethodHook {
+
+        @Override
+        protected Object hook(Object who, Method method, Object[] args) throws Throwable {
+            String permission = args != null && args.length > 0 && args[0] instanceof String ? (String) args[0] : null;
+            if (permission != null && CheckPermission.isNetworkPermission(permission)) {
+                return PackageManager.PERMISSION_GRANTED;
+            }
             return method.invoke(who, args);
         }
     }

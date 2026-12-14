@@ -418,6 +418,14 @@ public class BActivityThread extends IBActivityThread.Stub {
         try {
             for (ProviderInfo providerInfo : provider) {
                 try {
+                    // 移植自 ALEX5402/NewBlackbox：跳过已知的反虚拟环境检测 Provider。
+                    // 这些 Provider 一旦加载会检测沙箱并直接 System.exit() 杀死应用，
+                    // 钉钉/云闪付/美团/抖音等均使用此类 SDK。
+                    if (providerInfo.name != null && isAntiDetectProvider(providerInfo.name)) {
+                        Slog.d(TAG, "skip anti-detect provider: " + providerInfo.name);
+                        BlackBoxCore.get().recordEngineDebug("anti-detect", "skip provider " + providerInfo.name);
+                        continue;
+                    }
                     if (processName.equals(providerInfo.processName) || providerInfo.processName.equals(context.getPackageName()) || providerInfo.multiprocess) {
                         installProvider(BlackBoxCore.mainThread(), context, providerInfo, null);
                         Log.d(TAG, "providerInfo.authority: " + providerInfo.authority);
@@ -428,6 +436,25 @@ public class BActivityThread extends IBActivityThread.Stub {
             Binder.restoreCallingIdentity(origId);
             ContentProviderDelegate.init();
         }
+    }
+
+    /** 已知的反虚拟环境检测 ContentProvider 类名特征。 */
+    private static boolean isAntiDetectProvider(String className) {
+        if (className == null) {
+            return false;
+        }
+        String lower = className.toLowerCase();
+        return lower.contains("hades")
+                || lower.contains("ztuni")
+                || lower.contains("securityguard")
+                || lower.contains("avdetector")
+                || lower.contains("virtualdetect")
+                || lower.contains("sandboxdetect")
+                || lower.contains("emulatordetect")
+                || lower.contains("fridadetect")
+                || lower.contains("hookdetect")
+                || lower.contains("xposeddetect")
+                || lower.contains("magiskdetect");
     }
 
     public Object getPackageInfo() {
