@@ -321,6 +321,60 @@ public class IActivityManagerProxy extends ClassInvocationStub {
         }
     }
 
+    /**
+     * Android 12+(API 31) 新增的方法，签名比 getIntentSender 多一个 featureId(String)。
+     * 云闪付加固 SDK 在 Activity.onDestroy 里调 PendingIntent.getBroadcast()
+     * 最终走到这里；之前没 hook，请求以宿主 uid 发到真实 AMS，
+     * 系统校验 uid 与包名不匹配直接抛 SecurityException，导致闪退。
+     */
+    @ProxyMethod("getIntentSenderWithFeature")
+    public static class GetIntentSenderWithFeature extends MethodHook {
+
+        @Override
+        protected Object hook(Object who, Method method, Object[] args) throws Throwable {
+            if (args == null || args.length == 0 || !(args[0] instanceof Integer)) {
+                return method.invoke(who, args);
+            }
+            int type = (Integer) args[0];
+            int intentsIndex = -1;
+            for (int i = 0; i < args.length; i++) {
+                if (args[i] instanceof Intent[]) {
+                    intentsIndex = i;
+                    break;
+                }
+            }
+            if (intentsIndex < 0) {
+                return method.invoke(who, args);
+            }
+            Intent[] intents = (Intent[]) args[intentsIndex];
+            // 替换包名参数为宿主，否则系统AMS会以uid不匹配拒绝
+            MethodParameterUtils.replaceFirstAppPkg(args);
+
+            for (int i = 0; i < intents.length; i++) {
+                Intent intent = intents[i];
+                if (type == ActivityManagerCompat.INTENT_SENDER_ACTIVITY) {
+                    Intent shadow = new Intent();
+                    shadow.setComponent(new ComponentName(
+                            BlackBoxCore.getHostPkg(),
+                            ProxyManifest.getProxyPendingActivity(BActivityThread.getAppPid())));
+                    ProxyPendingRecord.saveStub(shadow, intent, BActivityThread.getUserId());
+                    intents[i] = shadow;
+                }
+            }
+
+            IInterface invoke = (IInterface) method.invoke(who, args);
+            if (invoke != null) {
+                String[] packagesForUid = BPackageManager.get().getPackagesForUid(BActivityThread.getCallingBUid());
+                if (packagesForUid == null || packagesForUid.length < 1) {
+                    packagesForUid = new String[]{BlackBoxCore.getHostPkg()};
+                }
+                BlackBoxCore.getBActivityManager().getIntentSender(
+                        invoke.asBinder(), packagesForUid[0], BActivityThread.getCallingBUid());
+            }
+            return invoke;
+        }
+    }
+
     @ProxyMethod("getRunningAppProcesses")
     public static class GetRunningAppProcesses extends MethodHook {
 

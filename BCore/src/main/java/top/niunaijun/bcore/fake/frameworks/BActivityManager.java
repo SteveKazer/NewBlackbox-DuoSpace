@@ -232,8 +232,11 @@ public class BActivityManager extends BlackManager<IBActivityManagerService> {
 
     public RunningAppProcessInfo getRunningAppProcesses(String callerPackage, int userId) {
         try {
-            return getService().getRunningAppProcesses(callerPackage, userId);
-        } catch (RemoteException e) {
+            IBActivityManagerService service = getService();
+            if (service != null) {
+                return service.getRunningAppProcesses(callerPackage, userId);
+            }
+        } catch (Throwable e) {
             e.printStackTrace();
         }
         return null;
@@ -241,8 +244,11 @@ public class BActivityManager extends BlackManager<IBActivityManagerService> {
 
     public RunningServiceInfo getRunningServices(String callerPackage, int userId) {
         try {
-            return getService().getRunningServices(callerPackage, userId);
-        } catch (RemoteException e) {
+            IBActivityManagerService service = getService();
+            if (service != null) {
+                return service.getRunningServices(callerPackage, userId);
+            }
+        } catch (Throwable e) {
             e.printStackTrace();
         }
         return null;
