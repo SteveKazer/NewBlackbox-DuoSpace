@@ -578,7 +578,12 @@ public class IActivityManagerProxy extends ClassInvocationStub {
             String resolvedType = (String) args[intentIndex + 1];
             Intent proxyIntent = BlackBoxCore.getBActivityManager().sendBroadcast(intent, resolvedType, BActivityThread.getUserId());
             if (proxyIntent != null) {
-                proxyIntent.setExtrasClassLoader(BActivityThread.getApplication().getClassLoader());
+                // Application 在子线程早期可能尚未 attach（钉钉 LauncherApplication 的
+                // ApplicationSubThread 会触发 NPE），此时退回引擎自身 classloader，
+                // 它能解析 ProxyBroadcastRecord 与系统 Parcelable
+                android.app.Application app = BActivityThread.getApplication();
+                proxyIntent.setExtrasClassLoader(app != null
+                        ? app.getClassLoader() : ProxyBroadcastRecord.class.getClassLoader());
                 ProxyBroadcastRecord.saveStub(proxyIntent, intent, BActivityThread.getUserId());
                 args[intentIndex] = proxyIntent;
             }
