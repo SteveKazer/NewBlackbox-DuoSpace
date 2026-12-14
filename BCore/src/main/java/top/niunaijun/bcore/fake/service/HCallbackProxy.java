@@ -37,15 +37,37 @@ public class HCallbackProxy implements IInjectHook, Handler.Callback {
     private final AtomicBoolean mBeing = new AtomicBoolean(false);
 
     /**
-     * stub 准备阶段的消息重入计数。
+     * 按「包名」统计短时间窗口内的 stub 准备次数。
      *
-     * <p>server(:black) 不可达时 restartProcess 会静默失败，getAppConfig() 一直为 null，
-     * 若无条件 return true，handleMessage 会把同一条 LAUNCH 消息插回队首，
-     * 每 2ms 一次无限循环，直接把主线程饿死（表现为所有分身应用网络回调卡住、
-     * 界面"网络错误"）。这里限制每个 token 最多重入 3 次。
+     * <p>server 不可达时不仅单条消息会重入，App 还可能连续发起多次独立启动；
+     * 用 Intent/token 做 key 都会因对象不同而漏计。这里按包名 + 10 秒窗口累计，
+     * 超过 3 次就停止插队，彻底切断死循环。
      */
     private static final int MAX_STUB_RETRY = 3;
-    private final Map<IBinder, Integer> mStubRetryCount = new WeakHashMap<>();
+    private static final long RETRY_WINDOW_MS = 10000L;
+    private final Map<String, Integer> mStubRetryCount = new WeakHashMap<>();
+    private final Map<String, Long> mStubRetryTime = new WeakHashMap<>();
+
+    /** 返回该包名在当前窗口内的重入序号，超过上限返回 -1。 */
+    private int nextStubRetry(String packageName) {
+        if (packageName == null) {
+            return 1;
+        }
+        synchronized (mStubRetryCount) {
+            long now = android.os.SystemClock.uptimeMillis();
+            Long last = mStubRetryTime.get(packageName);
+            if (last == null || now - last > RETRY_WINDOW_MS) {
+                mStubRetryCount.put(packageName, 1);
+                mStubRetryTime.put(packageName, now);
+                return 1;
+            }
+            int retry = mStubRetryCount.containsKey(packageName) ? mStubRetryCount.get(packageName) : 0;
+            retry++;
+            mStubRetryCount.put(packageName, retry);
+            mStubRetryTime.put(packageName, now);
+            return retry;
+        }
+    }
 
     private Handler.Callback getHCallback() {
         return black.android.os.Handler.mCallback.get(getH());
@@ -150,20 +172,15 @@ public class HCallbackProxy implements IInjectHook, Handler.Callback {
         ActivityInfo activityInfo = stubRecord.mActivityInfo;
         if (activityInfo != null) {
             if (BActivityThread.getAppConfig() == null) {
-                // 防死循环：同一 token 重入超过上限就放弃，
+                // 防死循环：同一 Intent 重入超过上限就放弃，
                 // 让消息正常下发给 App，而不是永远插队首饿死主线程
-                int retry = 0;
-                if (token != null) {
-                    retry = mStubRetryCount.containsKey(token) ? mStubRetryCount.get(token) : 0;
-                    if (retry >= MAX_STUB_RETRY) {
-                        Slog.d(TAG, "stub retry exceeded (" + retry + ") for " + activityInfo.packageName
-                                + ", fallback to normal launch");
-                        BlackBoxCore.get().recordEngineError("stub retry exceeded for " + activityInfo.packageName
-                                + " — server(:black) likely down");
-                        mStubRetryCount.remove(token);
-                        return false;
-                    }
-                    mStubRetryCount.put(token, retry + 1);
+                int retry = nextStubRetry(activityInfo.packageName);
+                if (retry > MAX_STUB_RETRY) {
+                    Slog.d(TAG, "stub retry exceeded (" + retry + ") for " + activityInfo.packageName
+                            + ", fallback to normal launch");
+                    BlackBoxCore.get().recordEngineError("stub retry exceeded for " + activityInfo.packageName
+                            + " — server(:black) likely down");
+                    return false;
                 }
 
                 BlackBoxCore.getBActivityManager().restartProcess(activityInfo.packageName, activityInfo.processName, stubRecord.mUserId);
@@ -186,17 +203,12 @@ public class HCallbackProxy implements IInjectHook, Handler.Callback {
 
             if (!BActivityThread.currentActivityThread().isInit()) {
                 // 同样防死循环：bindApplication 依赖 server，server 挂了会反复失败
-                int retry = 0;
-                if (token != null) {
-                    retry = mStubRetryCount.containsKey(token) ? mStubRetryCount.get(token) : 0;
-                    if (retry >= MAX_STUB_RETRY) {
-                        Slog.d(TAG, "bindApplication retry exceeded (" + retry + ") for " + activityInfo.packageName);
-                        BlackBoxCore.get().recordEngineError("bindApplication retry exceeded for "
-                                + activityInfo.packageName + " — server(:black) likely down");
-                        mStubRetryCount.remove(token);
-                        return false;
-                    }
-                    mStubRetryCount.put(token, retry + 1);
+                int retry = nextStubRetry(activityInfo.packageName);
+                if (retry > MAX_STUB_RETRY) {
+                    Slog.d(TAG, "bindApplication retry exceeded (" + retry + ") for " + activityInfo.packageName);
+                    BlackBoxCore.get().recordEngineError("bindApplication retry exceeded for "
+                            + activityInfo.packageName + " — server(:black) likely down");
+                    return false;
                 }
                 BlackBoxCore.get().recordEngineDebug("launch", "bindApplication " + activityInfo.packageName
                         + " retry=" + retry);
