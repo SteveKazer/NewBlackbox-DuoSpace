@@ -1,7 +1,41 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- unknown -->
+
+
+    
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+
+    
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
+    
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
+    
     <uses-permission android:name="android.permission.WRITE_SOCIAL_STREAM" />
     <uses-permission android:name="android.permission.READ_SOCIAL_STREAM" />
     <uses-permission android:name="android.permission.READ_PROFILE" />
@@ -11,7 +45,7 @@
     <uses-permission android:name="android.permission.USE_CREDENTIALS" />
     <uses-permission android:name="android.permission.AUTHENTICATE_ACCOUNTS" />
 
-    <!-- samsung start -->
+    
     <uses-permission android:name="com.samsung.svoice.sync.READ_DATABASE" />
     <uses-permission android:name="com.samsung.svoice.sync.ACCESS_SERVICE" />
     <uses-permission android:name="com.samsung.svoice.sync.WRITE_DATABASE" />
@@ -25,31 +59,82 @@
     <uses-permission android:name="sec.android.permission.READ_MSG_PREF" />
     <uses-permission android:name="com.samsung.android.scloud.backup.lib.read" />
     <uses-permission android:name="com.samsung.android.scloud.backup.lib.write" />
-    <!-- samsung end -->
+    
 
-    <!-- other app start -->
+    
     <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
     <uses-permission android:name="com.android.voicemail.permission.ADD_VOICEMAIL" />
     <uses-permission android:name="com.android.voicemail.permission.READ_WRITE_ALL_VOICEMAIL" />
     <uses-permission android:name="com.huawei.authentication.HW_ACCESS_AUTH_SERVICE" />
-    <!-- other app end -->
+    
 
-    <!-- google play store start -->
+    
     <uses-permission android:name="com.android.vending.BILLING" />
     <uses-permission android:name="com.android.vending.CHECK_LICENSE" />
-    <!-- google play store end -->
+    
 
-    <!-- google services framework start -->
+    
     <uses-permission android:name="com.google.android.providers.talk.permission.READ_ONLY" />
     <uses-permission android:name="com.google.android.providers.talk.permission.WRITE_ONLY" />
 
     <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
     <uses-permission android:name="com.google.android.gms.permission.ACTIVITY_RECOGNITION" />
     <uses-permission android:name="com.google.android.gms.permission.AD_ID_NOTIFICATION" />
+    <uses-permission android:name="com.google.android.gms.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="com.google.android.gms.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="com.google.android.gms.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="com.google.android.gms.permission.CAMERA" />
+    <uses-permission android:name="com.google.android.gms.permission.RECORD_AUDIO" />
+    <uses-permission android:name="com.google.android.gms.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="com.google.android.gms.permission.READ_PHONE_NUMBERS" />
+    <uses-permission android:name="com.google.android.gms.permission.READ_CALL_LOG" />
+    <uses-permission android:name="com.google.android.gms.permission.WRITE_CALL_LOG" />
+    <uses-permission android:name="com.google.android.gms.permission.READ_CONTACTS" />
+    <uses-permission android:name="com.google.android.gms.permission.WRITE_CONTACTS" />
+    <uses-permission android:name="com.google.android.gms.permission.READ_CALENDAR" />
+    <uses-permission android:name="com.google.android.gms.permission.WRITE_CALENDAR" />
+    <uses-permission android:name="com.google.android.gms.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="com.google.android.gms.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="com.google.android.gms.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="com.google.android.gms.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="com.google.android.gms.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="com.google.android.gms.permission.BODY_SENSORS" />
+    <uses-permission android:name="com.google.android.gms.permission.BODY_SENSORS_BACKGROUND" />
+    <uses-permission android:name="com.google.android.gms.permission.BLUETOOTH_SCAN" />
+    <uses-permission android:name="com.google.android.gms.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="com.google.android.gms.permission.BLUETOOTH_ADVERTISE" />
+    <uses-permission android:name="com.google.android.gms.permission.NEARBY_WIFI_DEVICES" />
+    <uses-permission android:name="com.google.android.gms.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="com.google.android.gms.permission.ACCESS_MEDIA_LOCATION" />
+    <uses-permission android:name="com.google.android.gms.permission.READ_PRECISE_PHONE_STATE" />
+    <uses-permission android:name="com.google.android.gms.permission.READ_DEVICE_CONFIG" />
+    <uses-permission android:name="com.google.android.gms.permission.READ_APP_SPECIFIC_EXTERNAL_STORAGE" />
+    <uses-permission android:name="com.google.android.gms.permission.WRITE_APP_SPECIFIC_EXTERNAL_STORAGE" />
+    <uses-permission android:name="com.google.android.gms.permission.MANAGE_EXTERNAL_STORAGE" />
     <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
-    <!-- google services framework end -->
+    <uses-permission android:name="com.google.android.gms.permission.WAKE_LOCK" />
+    <uses-permission android:name="com.google.android.gms.permission.VIBRATE" />
+    <uses-permission android:name="com.google.android.gms.permission.INTERNET" />
+    <uses-permission android:name="com.google.android.gms.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="com.google.android.gms.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="com.google.android.gms.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="com.google.android.gms.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="com.google.android.gms.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="com.google.android.gms.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="com.google.android.gms.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="com.google.android.gms.permission.FOREGROUND_SERVICE_CAMERA" />
+    <uses-permission android:name="com.google.android.gms.permission.FOREGROUND_SERVICE_PHONE_CALL" />
+    <uses-permission android:name="com.google.android.gms.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED" />
+    <uses-permission android:name="com.google.android.gms.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="com.google.android.gms.permission.FOREGROUND_SERVICE_HEALTH" />
+    <uses-permission android:name="com.google.android.gms.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="com.google.android.gms.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="com.google.android.gms.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <uses-permission android:name="com.google.android.gms.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.QUERY_ADVANCED_PROTECTION_MODE" />
+    
 
-    <!-- shortcut and badge start -->
+    
     <uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT" />
     <uses-permission android:name="com.android.launcher.permission.UNINSTALL_SHORTCUT" />
     <uses-permission android:name="android.permission.READ_APP_BADGE" />
@@ -89,193 +174,178 @@
     <uses-permission android:name="cn.nubia.launcher.permission.READ_SETTINGS" />
     <uses-permission android:name="com.huawei.android.launcher.permission.READ_SETTINGS" />
     <uses-permission android:name="com.huawei.android.launcher.permission.CHANGE_BADGE" />
-    <!-- shortcut and badge end -->
-    <!-- 常用 -->
+    
+    
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.FLASHLIGHT" />
-    <!-- 相机 -->
+    
     <uses-permission android:name="android.permission.CAMERA" />
 
     <uses-feature android:name="android.hardware.camera" />
     <uses-feature
         android:name="android.hardware.camera.autofocus"
         android:required="false" />
-    <!-- 位置服务 -->
+    
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_LOCATION_EXTRA_COMMANDS" />
-    <!-- 网络 -->
+    
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
-    <!-- sdcard -->
+    
     <uses-permission
         android:name="android.permission.MOUNT_UNMOUNT_FILESYSTEMS"
         tools:ignore="ProtectedPermissions" />
-
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-    <!-- 电量 -->
+    
     <uses-permission
         android:name="android.permission.BATTERY_STATS"
         tools:ignore="ProtectedPermissions" />
-    <!-- 身体传感器 -->
+    
     <uses-permission android:name="android.permission.BODY_SENSORS" />
     <uses-permission android:name="android.permission.BROADCAST_STICKY" />
-    <!-- 锁屏-->
+    
     <uses-permission android:name="android.permission.DISABLE_KEYGUARD" />
-    <!-- 允许应用程序展开或折叠状态栏 -->
+    
     <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
-    <!-- 账号相关 -->
+    
     <uses-permission android:name="android.permission.GET_ACCOUNTS" />
     <uses-permission android:name="android.permission.MANAGE_ACCOUNTS" />
-    <!-- 通话状态 -->
+    
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-    <!-- 修改当前配置-->
+    
     <uses-permission
         android:name="android.permission.CHANGE_CONFIGURATION"
         tools:ignore="ProtectedPermissions" />
-    <!-- 设置 -->
+    
     <uses-permission
         android:name="android.permission.WRITE_SETTINGS"
         tools:ignore="ProtectedPermissions" />
-    <!-- 最近任务/进程 -->
+    
     <uses-permission android:name="android.permission.GET_TASKS" />
     <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
     <uses-permission android:name="android.permission.REORDER_TASKS" />
     <uses-permission android:name="android.permission.PERSISTENT_ACTIVITY" />
-    <!-- 录音 -->
+    
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <!-- bluetooth -->
+    
     <uses-permission android:name="android.permission.BLUETOOTH" />
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
-    <!-- nfc -->
+    
     <uses-permission android:name="android.permission.NFC" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
-    <!-- 震动 -->
+    
     <uses-permission android:name="android.permission.VIBRATE" />
-    <!-- 指纹 -->
+    
     <uses-permission android:name="android.permission.USE_FINGERPRINT" />
 
-    <!-- 下面自己按需保留 -->
+    
 
-    <!-- browser history start -->
+    
     <uses-permission android:name="com.android.browser.permission.READ_HISTORY_BOOKMARKS" />
     <uses-permission android:name="com.android.browser.permission.WRITE_HISTORY_BOOKMARKS" />
-    <!-- browser history end -->
+    
 
-    <!-- 清空应用缓存-->
+    
     <uses-permission
         android:name="android.permission.CLEAR_APP_CACHE"
         tools:ignore="ProtectedPermissions" />
-
     <uses-permission android:name="android.permission.GET_PACKAGE_SIZE" />
-    <!-- 同步设置 -->
+    
     <uses-permission android:name="android.permission.WRITE_SYNC_SETTINGS" />
     <uses-permission android:name="android.permission.READ_SYNC_SETTINGS" />
     <uses-permission android:name="android.permission.READ_SYNC_STATS" />
-    <!-- rss -->
+    
     <uses-permission android:name="android.permission.SUBSCRIBED_FEEDS_READ" />
     <uses-permission android:name="android.permission.SUBSCRIBED_FEEDS_WRITE" />
-    <!-- 日历 -->
+    
     <uses-permission android:name="android.permission.WRITE_CALENDAR" />
     <uses-permission android:name="android.permission.READ_CALENDAR" />
-    <!-- 通讯录 -->
+    
     <uses-permission android:name="android.permission.READ_CONTACTS" />
     <uses-permission android:name="android.permission.WRITE_CONTACTS" />
-    <!-- 系统日志 -->
+    
     <uses-permission
         android:name="android.permission.READ_LOGS"
         tools:ignore="ProtectedPermissions" />
-    <!-- 重启应用 -->
+    
     <uses-permission android:name="android.permission.RESTART_PACKAGES" />
-    <!-- 时间/时区 -->
+    
     <uses-permission
         android:name="android.permission.SET_TIME"
         tools:ignore="ProtectedPermissions" />
-
     <uses-permission
         android:name="android.permission.SET_TIME_ZONE"
         tools:ignore="ProtectedPermissions" />
-    <!-- 墙纸 -->
+    
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <uses-permission android:name="android.permission.SET_WALLPAPER_HINTS" />
-    <!-- 红外线 -->
+    
     <uses-permission android:name="android.permission.TRANSMIT_IR" />
 
-    <!-- SIP服务 -->
+    
     <uses-permission android:name="android.permission.USE_SIP" />
-    <!-- 唤醒屏幕 -->
+    
     <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <!-- float window -->
+    
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.SYSTEM_OVERLAY_WINDOW" />
-    <!-- boot -->
+    
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
-    <!-- system app start -->
+    
     <uses-permission
         android:name="android.permission.GET_INTENT_SENDER_INTENT"
         tools:ignore="ProtectedPermissions" />
-
     <uses-permission
         android:name="android.permission.BIND_DIRECTORY_SEARCH"
         tools:ignore="ProtectedPermissions" />
-
     <uses-permission
         android:name="android.permission.UPDATE_APP_OPS_STATS"
         tools:ignore="ProtectedPermissions" />
-
     <uses-permission
         android:name="android.permission.INSTALL_PACKAGES"
         tools:ignore="ProtectedPermissions" />
-
     <uses-permission
         android:name="android.permission.DELETE_PACKAGES"
         tools:ignore="ProtectedPermissions" />
-
     <uses-permission
         android:name="android.permission.CLEAR_APP_USER_DATA"
         tools:ignore="ProtectedPermissions" />
-
     <uses-permission
         android:name="android.permission.WRITE_MEDIA_STORAGE"
         tools:ignore="ProtectedPermissions" />
-
     <uses-permission
         android:name="android.permission.ACCESS_CACHE_FILESYSTEM"
         tools:ignore="ProtectedPermissions" />
-
     <uses-permission
         android:name="android.permission.DEVICE_POWER"
         tools:ignore="ProtectedPermissions" />
+    
+    
+    
 
-    <!--<uses-permission-->
-    <!--android:name="android.permission.WRITE_APN_SETTINGS"-->
-    <!--tools:ignore="ProtectedPermissions" />-->
-
-    <!-- xdja -->
+    
     <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS" />
     <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS_FULL" />
-    <!-- xdja -->
+    
 
     <uses-permission
         android:name="android.permission.BIND_APPWIDGET"
         tools:ignore="ProtectedPermissions" />
-
     <uses-permission
         android:name="android.permission.ACCOUNT_MANAGER"
         tools:ignore="ProtectedPermissions" />
-
     <uses-permission
         android:name="android.permission.PACKAGE_USAGE_STATS"
         tools:ignore="ProtectedPermissions" />
-    <!-- system app end -->
-
-    <!-- not found -->
+    
+    
     <uses-permission android:name="android.permission.READ_INSTALL_SESSIONS" />
     <uses-permission android:name="android.permission.READ_OWNER_DATA" />
     <uses-permission android:name="android.permission.READ_CELL_BROADCASTS" />
@@ -289,20 +359,20 @@
     <uses-permission android:name="android.permission.CHANGE_WIMAX_STATE" />
     <uses-permission android:name="android.permission.DOWNLOAD_WITHOUT_NOTIFICATION" />
 
-    <!-- xdja -->
+    
     <uses-permission android:name="android.permission.CALL_PHONE" />
     <uses-permission android:name="android.permission.SEND_SMS" />
     <uses-permission android:name="android.permission.PROCESS_OUTGOING_CALLS" />
-    <!-- 安全接入 -->
+    
     <uses-permission android:name="android.permission.RECEIVE_MMS" />
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <uses-permission android:name="android.permission.READ_SMS" />
     <uses-permission android:name="android.permission.WRITE_SMS" />
-    <!-- xdja -->
+    
 
-    <!-- 通话记录 -->
+    
     <uses-permission android:name="android.permission.PROCESS_OUTGOING_CALLS" />
-    <!-- call phone -->
+    
     <uses-permission android:name="android.permission.CALL_PHONE" />
     <uses-permission android:name="android.permission.READ_CALL_LOG" />
     <uses-permission android:name="android.permission.WRITE_CALL_LOG" />
@@ -311,7 +381,6 @@
     <uses-permission android:name="android.permission.READ_DEVICE_CONFIG" />
 
     <uses-permission android:name="android.provider.Telephony.SMS_RECEIVED" />
-
     <uses-permission
         android:name="android.permission.BROADCAST_WAP_PUSH"
         tools:ignore="ProtectedPermissions" />
@@ -341,20 +410,90 @@
         tools:ignore="ProtectedPermissions" />
 
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
-
-    <!-- android 11 -->
+    
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
 
-    <uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS" />
+    
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AURAL_USER_SELECTED" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES_USER_SELECTED" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO_USER_SELECTED" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO_USER_SELECTED" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AURAL" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
+    <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
+    <uses-permission android:name="android.permission.READ_PRECISE_PHONE_STATE" />
+    <uses-permission android:name="android.permission.READ_DEVICE_CONFIG" />
+    <uses-permission android:name="android.permission.READ_APP_SPECIFIC_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_APP_SPECIFIC_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.BODY_SENSORS" />
+    <uses-permission android:name="android.permission.BODY_SENSORS_BACKGROUND" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AURAL" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES_USER_SELECTED" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO_USER_SELECTED" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO_USER_SELECTED" />
 
-    <application>
+    
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
+    <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
+    <uses-permission android:name="android.permission.READ_PRECISE_PHONE_STATE" />
+    <uses-permission android:name="android.permission.READ_DEVICE_CONFIG" />
+    <uses-permission android:name="android.permission.READ_APP_SPECIFIC_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_APP_SPECIFIC_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.BODY_SENSORS" />
+    <uses-permission android:name="android.permission.BODY_SENSORS_BACKGROUND" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AURAL" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES_USER_SELECTED" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO_USER_SELECTED" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO_USER_SELECTED" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AURAL_USER_SELECTED" />
+
+    <application
+        android:usesCleartextTraffic="true">
         <provider
-            android:name="top.niunaijun.bcore.core.system.SystemCallProvider"
+            android:name="top.niunaijun.blackbox.core.system.SystemCallProvider"
             android:authorities="${applicationId}.blackbox.SystemCallProvider"
             android:exported="false"
             android:process="@string/black_box_service_name" />
 
-        <!--file provider-->
+        
         <provider
             android:name=".fake.provider.FileProvider"
             android:authorities="${applicationId}.blackbox.FileProvider"
@@ -376,14 +515,16 @@
         </receiver>
 
         <service
-            android:name="top.niunaijun.bcore.core.system.DaemonService"
+            android:name="top.niunaijun.blackbox.core.system.DaemonService"
             android:exported="false"
-            android:process="@string/black_box_service_name" />
+            android:process="@string/black_box_service_name"
+            android:foregroundServiceType="specialUse" />
 
         <service
-            android:name="top.niunaijun.bcore.core.system.DaemonService$DaemonInnerService"
+            android:name="top.niunaijun.blackbox.core.system.DaemonService$DaemonInnerService"
             android:exported="false"
-            android:process="@string/black_box_service_name" />
+            android:process="@string/black_box_service_name"
+            android:foregroundServiceType="specialUse" />
 
         <activity
             android:name=".app.LauncherActivity"
@@ -391,11 +532,11 @@
             android:theme="@style/LauncherTheme" />
 
         <service
-            android:name="top.niunaijun.bcore.proxy.ProxyVpnService"
+            android:name="top.niunaijun.blackbox.proxy.ProxyVpnService"
             android:enabled="true"
             android:exported="false"
-            android:permission="android.permission.BIND_VPN_SERVICE">
-
+            android:permission="android.permission.BIND_VPN_SERVICE"
+            android:foregroundServiceType="specialUse">
             <intent-filter>
                 <action android:name="android.net.VpnService" />
             </intent-filter>
@@ -403,6 +544,7 @@
                 android:name="android.net.VpnService.SUPPORTS_ALWAYS_ON"
                 android:value="true" />
         </service>
+
 
         <activity
             android:name=".proxy.ProxyActivity$P0"
@@ -412,7 +554,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P1"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -421,7 +562,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P2"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -430,7 +570,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P3"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -439,7 +578,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P4"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -448,7 +586,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P5"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -457,7 +594,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P6"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -466,7 +602,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P7"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -475,7 +610,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P8"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -484,7 +618,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P9"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -493,7 +626,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P10"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -502,7 +634,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P11"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -511,7 +642,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P12"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -520,7 +650,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P13"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -529,7 +658,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P14"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -538,7 +666,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P15"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -547,7 +674,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P16"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -556,7 +682,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P17"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -565,7 +690,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P18"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -574,7 +698,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P19"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -583,7 +706,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P20"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -592,7 +714,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P21"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -601,7 +722,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P22"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -610,7 +730,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P23"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -619,7 +738,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P24"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -628,7 +746,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P25"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -637,7 +754,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P26"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -646,7 +762,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P27"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -655,7 +770,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P28"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -664,7 +778,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P29"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -673,7 +786,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P30"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -682,7 +794,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P31"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -691,7 +802,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P32"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -700,7 +810,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P33"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -709,7 +818,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P34"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -718,7 +826,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P35"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -727,7 +834,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P36"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -736,7 +842,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P37"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -745,7 +850,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P38"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -754,7 +858,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P39"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -763,7 +866,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P40"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -772,7 +874,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P41"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -781,7 +882,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P42"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -790,7 +890,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P43"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -799,7 +898,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P44"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -808,7 +906,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P45"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -817,7 +914,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P46"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -826,7 +922,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P47"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -835,7 +930,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P48"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -844,7 +938,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
-
         <activity
             android:name=".proxy.ProxyActivity$P49"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -854,6 +947,7 @@
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@style/BTheme" />
 
+
         <activity
             android:name=".proxy.TransparentProxyActivity$P0"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -862,7 +956,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P1"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -871,7 +964,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P2"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -880,7 +972,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P3"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -889,7 +980,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P4"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -898,7 +988,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P5"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -907,7 +996,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P6"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -916,7 +1004,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P7"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -925,7 +1012,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P8"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -934,7 +1020,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P9"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -943,7 +1028,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P10"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -952,7 +1036,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P11"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -961,7 +1044,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P12"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -970,7 +1052,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P13"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -979,7 +1060,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P14"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -988,7 +1068,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P15"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -997,7 +1076,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P16"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1006,7 +1084,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P17"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1015,7 +1092,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P18"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1024,7 +1100,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P19"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1033,7 +1108,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P20"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1042,7 +1116,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P21"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1051,7 +1124,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P22"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1060,7 +1132,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P23"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1069,7 +1140,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P24"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1078,7 +1148,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P25"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1087,7 +1156,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P26"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1096,7 +1164,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P27"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1105,7 +1172,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P28"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1114,7 +1180,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P29"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1123,7 +1188,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P30"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1132,7 +1196,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P31"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1141,7 +1204,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P32"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1150,7 +1212,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P33"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1159,7 +1220,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P34"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1168,7 +1228,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P35"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1177,7 +1236,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P36"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1186,7 +1244,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P37"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1195,7 +1252,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P38"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1204,7 +1260,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P39"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1213,7 +1268,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P40"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1222,7 +1276,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P41"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1231,7 +1284,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P42"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1240,7 +1292,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P43"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1249,7 +1300,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P44"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1258,7 +1308,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P45"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1267,7 +1316,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P46"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1276,7 +1324,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P47"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1285,7 +1332,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P48"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1294,7 +1340,6 @@
             android:supportsPictureInPicture="true"
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.TransparentProxyActivity$P49"
             android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale"
@@ -1304,300 +1349,252 @@
             android:taskAffinity="top.niunaijun.blackbox.task_affinity"
             android:theme="@android:style/Theme.Translucent" />
 
+
         <activity
             android:name=".proxy.ProxyPendingActivity$P0"
             android:exported="true"
             android:process=":p0"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P1"
             android:exported="true"
             android:process=":p1"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P2"
             android:exported="true"
             android:process=":p2"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P3"
             android:exported="true"
             android:process=":p3"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P4"
             android:exported="true"
             android:process=":p4"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P5"
             android:exported="true"
             android:process=":p5"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P6"
             android:exported="true"
             android:process=":p6"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P7"
             android:exported="true"
             android:process=":p7"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P8"
             android:exported="true"
             android:process=":p8"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P9"
             android:exported="true"
             android:process=":p9"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P10"
             android:exported="true"
             android:process=":p10"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P11"
             android:exported="true"
             android:process=":p11"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P12"
             android:exported="true"
             android:process=":p12"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P13"
             android:exported="true"
             android:process=":p13"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P14"
             android:exported="true"
             android:process=":p14"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P15"
             android:exported="true"
             android:process=":p15"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P16"
             android:exported="true"
             android:process=":p16"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P17"
             android:exported="true"
             android:process=":p17"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P18"
             android:exported="true"
             android:process=":p18"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P19"
             android:exported="true"
             android:process=":p19"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P20"
             android:exported="true"
             android:process=":p20"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P21"
             android:exported="true"
             android:process=":p21"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P22"
             android:exported="true"
             android:process=":p22"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P23"
             android:exported="true"
             android:process=":p23"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P24"
             android:exported="true"
             android:process=":p24"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P25"
             android:exported="true"
             android:process=":p25"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P26"
             android:exported="true"
             android:process=":p26"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P27"
             android:exported="true"
             android:process=":p27"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P28"
             android:exported="true"
             android:process=":p28"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P29"
             android:exported="true"
             android:process=":p29"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P30"
             android:exported="true"
             android:process=":p30"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P31"
             android:exported="true"
             android:process=":p31"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P32"
             android:exported="true"
             android:process=":p32"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P33"
             android:exported="true"
             android:process=":p33"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P34"
             android:exported="true"
             android:process=":p34"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P35"
             android:exported="true"
             android:process=":p35"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P36"
             android:exported="true"
             android:process=":p36"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P37"
             android:exported="true"
             android:process=":p37"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P38"
             android:exported="true"
             android:process=":p38"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P39"
             android:exported="true"
             android:process=":p39"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P40"
             android:exported="true"
             android:process=":p40"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P41"
             android:exported="true"
             android:process=":p41"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P42"
             android:exported="true"
             android:process=":p42"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P43"
             android:exported="true"
             android:process=":p43"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P44"
             android:exported="true"
             android:process=":p44"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P45"
             android:exported="true"
             android:process=":p45"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P46"
             android:exported="true"
             android:process=":p46"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P47"
             android:exported="true"
             android:process=":p47"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P48"
             android:exported="true"
             android:process=":p48"
             android:theme="@android:style/Theme.Translucent" />
-
         <activity
             android:name=".proxy.ProxyPendingActivity$P49"
             android:exported="true"
@@ -1608,546 +1605,449 @@
             android:name=".proxy.ProxyService$P0"
             android:exported="true"
             android:process=":p0" />
-
         <service
             android:name=".proxy.ProxyService$P1"
             android:exported="true"
             android:process=":p1" />
-
         <service
             android:name=".proxy.ProxyService$P2"
             android:exported="true"
             android:process=":p2" />
-
         <service
             android:name=".proxy.ProxyService$P3"
             android:exported="true"
             android:process=":p3" />
-
         <service
             android:name=".proxy.ProxyService$P4"
             android:exported="true"
             android:process=":p4" />
-
         <service
             android:name=".proxy.ProxyService$P5"
             android:exported="true"
             android:process=":p5" />
-
         <service
             android:name=".proxy.ProxyService$P6"
             android:exported="true"
             android:process=":p6" />
-
         <service
             android:name=".proxy.ProxyService$P7"
             android:exported="true"
             android:process=":p7" />
-
         <service
             android:name=".proxy.ProxyService$P8"
             android:exported="true"
             android:process=":p8" />
-
         <service
             android:name=".proxy.ProxyService$P9"
             android:exported="true"
             android:process=":p9" />
-
         <service
             android:name=".proxy.ProxyService$P10"
             android:exported="true"
             android:process=":p10" />
-
         <service
             android:name=".proxy.ProxyService$P11"
             android:exported="true"
             android:process=":p11" />
-
         <service
             android:name=".proxy.ProxyService$P12"
             android:exported="true"
             android:process=":p12" />
-
         <service
             android:name=".proxy.ProxyService$P13"
             android:exported="true"
             android:process=":p13" />
-
         <service
             android:name=".proxy.ProxyService$P14"
             android:exported="true"
             android:process=":p14" />
-
         <service
             android:name=".proxy.ProxyService$P15"
             android:exported="true"
             android:process=":p15" />
-
         <service
             android:name=".proxy.ProxyService$P16"
             android:exported="true"
             android:process=":p16" />
-
         <service
             android:name=".proxy.ProxyService$P17"
             android:exported="true"
             android:process=":p17" />
-
         <service
             android:name=".proxy.ProxyService$P18"
             android:exported="true"
             android:process=":p18" />
-
         <service
             android:name=".proxy.ProxyService$P19"
             android:exported="true"
             android:process=":p19" />
-
         <service
             android:name=".proxy.ProxyService$P20"
             android:exported="true"
             android:process=":p20" />
-
         <service
             android:name=".proxy.ProxyService$P21"
             android:exported="true"
             android:process=":p21" />
-
         <service
             android:name=".proxy.ProxyService$P22"
             android:exported="true"
             android:process=":p22" />
-
         <service
             android:name=".proxy.ProxyService$P23"
             android:exported="true"
             android:process=":p23" />
-
         <service
             android:name=".proxy.ProxyService$P24"
             android:exported="true"
             android:process=":p24" />
-
         <service
             android:name=".proxy.ProxyService$P25"
             android:exported="true"
             android:process=":p25" />
-
         <service
             android:name=".proxy.ProxyService$P26"
             android:exported="true"
             android:process=":p26" />
-
         <service
             android:name=".proxy.ProxyService$P27"
             android:exported="true"
             android:process=":p27" />
-
         <service
             android:name=".proxy.ProxyService$P28"
             android:exported="true"
             android:process=":p28" />
-
         <service
             android:name=".proxy.ProxyService$P29"
             android:exported="true"
             android:process=":p29" />
-
         <service
             android:name=".proxy.ProxyService$P30"
             android:exported="true"
             android:process=":p30" />
-
         <service
             android:name=".proxy.ProxyService$P31"
             android:exported="true"
             android:process=":p31" />
-
         <service
             android:name=".proxy.ProxyService$P32"
             android:exported="true"
             android:process=":p32" />
-
         <service
             android:name=".proxy.ProxyService$P33"
             android:exported="true"
             android:process=":p33" />
-
         <service
             android:name=".proxy.ProxyService$P34"
             android:exported="true"
             android:process=":p34" />
-
         <service
             android:name=".proxy.ProxyService$P35"
             android:exported="true"
             android:process=":p35" />
-
         <service
             android:name=".proxy.ProxyService$P36"
             android:exported="true"
             android:process=":p36" />
-
         <service
             android:name=".proxy.ProxyService$P37"
             android:exported="true"
             android:process=":p37" />
-
         <service
             android:name=".proxy.ProxyService$P38"
             android:exported="true"
             android:process=":p38" />
-
         <service
             android:name=".proxy.ProxyService$P39"
             android:exported="true"
             android:process=":p39" />
-
         <service
             android:name=".proxy.ProxyService$P40"
             android:exported="true"
             android:process=":p40" />
-
         <service
             android:name=".proxy.ProxyService$P41"
             android:exported="true"
             android:process=":p41" />
-
         <service
             android:name=".proxy.ProxyService$P42"
             android:exported="true"
             android:process=":p42" />
-
         <service
             android:name=".proxy.ProxyService$P43"
             android:exported="true"
             android:process=":p43" />
-
         <service
             android:name=".proxy.ProxyService$P44"
             android:exported="true"
             android:process=":p44" />
-
         <service
             android:name=".proxy.ProxyService$P45"
             android:exported="true"
             android:process=":p45" />
-
         <service
             android:name=".proxy.ProxyService$P46"
             android:exported="true"
             android:process=":p46" />
-
         <service
             android:name=".proxy.ProxyService$P47"
             android:exported="true"
             android:process=":p47" />
-
         <service
             android:name=".proxy.ProxyService$P48"
             android:exported="true"
             android:process=":p48" />
-
         <service
             android:name=".proxy.ProxyService$P49"
             android:exported="true"
             android:process=":p49" />
+
 
         <provider
             android:name=".proxy.ProxyContentProvider$P0"
             android:authorities="${applicationId}.proxy_content_provider_0"
             android:exported="true"
             android:process=":p0" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P1"
             android:authorities="${applicationId}.proxy_content_provider_1"
             android:exported="true"
             android:process=":p1" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P2"
             android:authorities="${applicationId}.proxy_content_provider_2"
             android:exported="true"
             android:process=":p2" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P3"
             android:authorities="${applicationId}.proxy_content_provider_3"
             android:exported="true"
             android:process=":p3" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P4"
             android:authorities="${applicationId}.proxy_content_provider_4"
             android:exported="true"
             android:process=":p4" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P5"
             android:authorities="${applicationId}.proxy_content_provider_5"
             android:exported="true"
             android:process=":p5" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P6"
             android:authorities="${applicationId}.proxy_content_provider_6"
             android:exported="true"
             android:process=":p6" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P7"
             android:authorities="${applicationId}.proxy_content_provider_7"
             android:exported="true"
             android:process=":p7" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P8"
             android:authorities="${applicationId}.proxy_content_provider_8"
             android:exported="true"
             android:process=":p8" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P9"
             android:authorities="${applicationId}.proxy_content_provider_9"
             android:exported="true"
             android:process=":p9" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P10"
             android:authorities="${applicationId}.proxy_content_provider_10"
             android:exported="true"
             android:process=":p10" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P11"
             android:authorities="${applicationId}.proxy_content_provider_11"
             android:exported="true"
             android:process=":p11" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P12"
             android:authorities="${applicationId}.proxy_content_provider_12"
             android:exported="true"
             android:process=":p12" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P13"
             android:authorities="${applicationId}.proxy_content_provider_13"
             android:exported="true"
             android:process=":p13" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P14"
             android:authorities="${applicationId}.proxy_content_provider_14"
             android:exported="true"
             android:process=":p14" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P15"
             android:authorities="${applicationId}.proxy_content_provider_15"
             android:exported="true"
             android:process=":p15" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P16"
             android:authorities="${applicationId}.proxy_content_provider_16"
             android:exported="true"
             android:process=":p16" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P17"
             android:authorities="${applicationId}.proxy_content_provider_17"
             android:exported="true"
             android:process=":p17" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P18"
             android:authorities="${applicationId}.proxy_content_provider_18"
             android:exported="true"
             android:process=":p18" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P19"
             android:authorities="${applicationId}.proxy_content_provider_19"
             android:exported="true"
             android:process=":p19" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P20"
             android:authorities="${applicationId}.proxy_content_provider_20"
             android:exported="true"
             android:process=":p20" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P21"
             android:authorities="${applicationId}.proxy_content_provider_21"
             android:exported="true"
             android:process=":p21" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P22"
             android:authorities="${applicationId}.proxy_content_provider_22"
             android:exported="true"
             android:process=":p22" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P23"
             android:authorities="${applicationId}.proxy_content_provider_23"
             android:exported="true"
             android:process=":p23" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P24"
             android:authorities="${applicationId}.proxy_content_provider_24"
             android:exported="true"
             android:process=":p24" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P25"
             android:authorities="${applicationId}.proxy_content_provider_25"
             android:exported="true"
             android:process=":p25" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P26"
             android:authorities="${applicationId}.proxy_content_provider_26"
             android:exported="true"
             android:process=":p26" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P27"
             android:authorities="${applicationId}.proxy_content_provider_27"
             android:exported="true"
             android:process=":p27" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P28"
             android:authorities="${applicationId}.proxy_content_provider_28"
             android:exported="true"
             android:process=":p28" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P29"
             android:authorities="${applicationId}.proxy_content_provider_29"
             android:exported="true"
             android:process=":p29" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P30"
             android:authorities="${applicationId}.proxy_content_provider_30"
             android:exported="true"
             android:process=":p30" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P31"
             android:authorities="${applicationId}.proxy_content_provider_31"
             android:exported="true"
             android:process=":p31" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P32"
             android:authorities="${applicationId}.proxy_content_provider_32"
             android:exported="true"
             android:process=":p32" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P33"
             android:authorities="${applicationId}.proxy_content_provider_33"
             android:exported="true"
             android:process=":p33" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P34"
             android:authorities="${applicationId}.proxy_content_provider_34"
             android:exported="true"
             android:process=":p34" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P35"
             android:authorities="${applicationId}.proxy_content_provider_35"
             android:exported="true"
             android:process=":p35" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P36"
             android:authorities="${applicationId}.proxy_content_provider_36"
             android:exported="true"
             android:process=":p36" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P37"
             android:authorities="${applicationId}.proxy_content_provider_37"
             android:exported="true"
             android:process=":p37" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P38"
             android:authorities="${applicationId}.proxy_content_provider_38"
             android:exported="true"
             android:process=":p38" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P39"
             android:authorities="${applicationId}.proxy_content_provider_39"
             android:exported="true"
             android:process=":p39" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P40"
             android:authorities="${applicationId}.proxy_content_provider_40"
             android:exported="true"
             android:process=":p40" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P41"
             android:authorities="${applicationId}.proxy_content_provider_41"
             android:exported="true"
             android:process=":p41" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P42"
             android:authorities="${applicationId}.proxy_content_provider_42"
             android:exported="true"
             android:process=":p42" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P43"
             android:authorities="${applicationId}.proxy_content_provider_43"
             android:exported="true"
             android:process=":p43" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P44"
             android:authorities="${applicationId}.proxy_content_provider_44"
             android:exported="true"
             android:process=":p44" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P45"
             android:authorities="${applicationId}.proxy_content_provider_45"
             android:exported="true"
             android:process=":p45" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P46"
             android:authorities="${applicationId}.proxy_content_provider_46"
             android:exported="true"
             android:process=":p46" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P47"
             android:authorities="${applicationId}.proxy_content_provider_47"
             android:exported="true"
             android:process=":p47" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P48"
             android:authorities="${applicationId}.proxy_content_provider_48"
             android:exported="true"
             android:process=":p48" />
-
         <provider
             android:name=".proxy.ProxyContentProvider$P49"
             android:authorities="${applicationId}.proxy_content_provider_49"
@@ -2453,5 +2353,6 @@
             android:exported="true"
             android:permission="android.permission.BIND_JOB_SERVICE"
             android:process=":p49" />
+
     </application>
 </manifest>

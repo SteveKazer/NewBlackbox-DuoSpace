@@ -1,5 +1,5 @@
-#ifndef BLACKBOX_BASEHOOK_H
-#define BLACKBOX_BASEHOOK_H
+#ifndef VIRTUALM_BASEHOOK_H
+#define VIRTUALM_BASEHOOK_H
 
 #include <jni.h>
 #include <Log.h>
@@ -9,4 +9,5 @@ public:
     static void init(JNIEnv *env);
 };
 
-#endif // BLACKBOX_BASEHOOK_H
+
+#endif 

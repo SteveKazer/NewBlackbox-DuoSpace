@@ -1,5 +1,10 @@
+
+
+
+
 #ifndef BLACKBOX_VMCLASSLOADERHOOK_H
 #define BLACKBOX_VMCLASSLOADERHOOK_H
+
 
 #include "BaseHook.h"
 #include <jni.h>
@@ -10,4 +15,5 @@ public:
     static void init(JNIEnv *env);
 };
 
-#endif // BLACKBOX_VMCLASSLOADERHOOK_H
+
+#endif 
