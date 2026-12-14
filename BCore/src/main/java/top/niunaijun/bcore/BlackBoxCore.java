@@ -53,6 +53,7 @@ import top.niunaijun.bcore.fake.hook.HookManager;
 import top.niunaijun.bcore.proxy.ProxyManifest;
 import top.niunaijun.bcore.utils.FileUtils;
 import top.niunaijun.bcore.utils.ShellUtils;
+import top.niunaijun.bcore.utils.SimpleCrashFix;
 import top.niunaijun.bcore.utils.Slog;
 import top.niunaijun.bcore.utils.compat.BuildCompat;
 import top.niunaijun.bcore.utils.compat.BundleCompat;
@@ -62,6 +63,12 @@ import top.niunaijun.bcore.utils.provider.ProviderCall;
 @SuppressLint({"StaticFieldLeak", "NewApi"})
 public class BlackBoxCore extends ClientConfiguration {
     public static final String TAG = "BlackBoxCore";
+
+    static {
+        // 全局崩溃兜底（移植自 ALEX5402/NewBlackbox v4.0.0）：白名单吞掉
+        // NullContext/GMS/WebView/AttributionSource/SocialMedia 崩溃 + 堆栈脱敏
+        SimpleCrashFix.installSimpleFix();
+    }
 
     /** server 探测最长耗时 */
     private static final long SERVER_PROBE_TIMEOUT = 4000L;
