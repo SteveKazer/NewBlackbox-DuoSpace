@@ -42,11 +42,12 @@ public class SimpleCrashFix {
         } catch (Throwable t) {
             Slog.e(TAG, "Failed to install global exception handler: " + t.getMessage());
         }
-        try {
-            applyWebViewDataDirFix();
-        } catch (Throwable t) {
-            Slog.e(TAG, "Failed to apply webview data dir fix: " + t.getMessage());
-        }
+        // 注意：这里不能调 applyWebViewDataDirFix() —— installSimpleFix 在
+        // BlackBoxCore 静态初始化里执行，期间访问 BActivityThread 会触发其类初始化，
+        // 而 BActivityThread.<init> 依赖 BlackBoxCore.get()（此时 sBlackBoxCore 尚未
+        // 赋值）→ NPE → BActivityThread 初始化失败 → 之后全部 NoClassDefFoundError，
+        // server(:black) 进程启动即崩、无限重启（v0.3.18 的教训）。
+        // WebView 修复改由 BActivityThread.handleBindApplication 调用。
     }
 
     private static void installGlobalExceptionHandler() {
@@ -134,8 +135,14 @@ public class SimpleCrashFix {
                 || lower.contains("blackbox") || lower.contains("bcore") || lower.contains("hook");
     }
 
-    /** WebView 数据目录按 userId 隔离，防多开 WebView "data directory" 崩溃。 */
-    private static void applyWebViewDataDirFix() {
+    /**
+     * WebView 数据目录按 userId 隔离，防多开 WebView "data directory" 崩溃。
+     *
+     * <p>必须在 vApp 进程 bindApplication 阶段调用（BlackBoxCore 类初始化
+     * 完成之后），禁止在 BlackBoxCore 静态初始化中调用——会触发
+     * BActivityThread 循环类初始化导致 server 进程启动即崩。
+     */
+    public static void applyWebViewDataDirFix() {
         String appPkg = BActivityThread.getAppPackageName();
         if (appPkg == null) {
             return; // 宿主进程不做处理

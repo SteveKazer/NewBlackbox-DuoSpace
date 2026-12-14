@@ -65,6 +65,7 @@ import top.niunaijun.bcore.fake.delegate.ContentProviderDelegate;
 import top.niunaijun.bcore.fake.frameworks.BXposedManager;
 import top.niunaijun.bcore.fake.hook.HookManager;
 import top.niunaijun.bcore.fake.service.HCallbackProxy;
+import top.niunaijun.bcore.utils.SimpleCrashFix;
 import top.niunaijun.bcore.utils.Slog;
 import top.niunaijun.bcore.utils.compat.ActivityManagerCompat;
 import top.niunaijun.bcore.utils.compat.BuildCompat;
@@ -265,6 +266,11 @@ public class BActivityThread extends IBActivityThread.Stub {
         long t0 = android.os.SystemClock.uptimeMillis();
         try {
             CrashHandler.create();
+        } catch (Throwable ignored) { }
+
+        // WebView 数据目录按 userId 隔离（此时 BlackBoxCore 已完成类初始化，可安全调用）
+        try {
+            SimpleCrashFix.applyWebViewDataDirFix();
         } catch (Throwable ignored) { }
 
         PackageInfo packageInfo = BlackBoxCore.getBPackageManager().getPackageInfo(packageName, PackageManager.GET_PROVIDERS, BActivityThread.getUserId());
