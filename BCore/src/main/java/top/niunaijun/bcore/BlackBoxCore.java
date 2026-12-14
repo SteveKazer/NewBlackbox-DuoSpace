@@ -74,6 +74,10 @@ public class BlackBoxCore extends ClientConfiguration {
     private static final long SERVER_PROBE_TIMEOUT = 4000L;
     /** server 不可达后的冷却期（期间快速失败，不再阻塞主线程） */
     private static final long SERVER_COOLDOWN = 3000L;
+    /** vApp 进程探测超时：分身应用初始化失败就是闪退，必须耐心等 server 恢复 */
+    private static final long VAPP_PROBE_TIMEOUT = 30000L;
+    /** vApp 进程冷却期：短冷却，让下一个调用继续等待 server */
+    private static final long VAPP_COOLDOWN = 500L;
 
     private static final BlackBoxCore sBlackBoxCore = new BlackBoxCore();
     private static Context sContext;
@@ -435,8 +439,15 @@ public class BlackBoxCore extends ClientConfiguration {
             }
             return false;
         }
+        // 宿主 Main 进程快速失败防黑屏；vApp 进程（BAppClient）必须耐心等待——
+        // 分身应用初始化（makeApplication/Activity 启动）期间 server 被其他
+        // 应用占用时，快速失败 = 初始化中断 = 闪退（TIM 黑屏、钉钉/云闪付/
+        // edge 闪退的根因）。分身进程宁可多等，也要等到 server 恢复。
+        boolean vapp = mProcessType == ProcessType.BAppClient;
+        long probeTimeout = vapp ? VAPP_PROBE_TIMEOUT : SERVER_PROBE_TIMEOUT;
+        long cooldown = vapp ? VAPP_COOLDOWN : SERVER_COOLDOWN;
         try {
-            long deadline = android.os.SystemClock.uptimeMillis() + SERVER_PROBE_TIMEOUT;
+            long deadline = android.os.SystemClock.uptimeMillis() + probeTimeout;
             while (android.os.SystemClock.uptimeMillis() < deadline) {
                 IBinder probe = probeServer();
                 if (probe != null) {
@@ -447,8 +458,8 @@ public class BlackBoxCore extends ClientConfiguration {
                 android.os.SystemClock.sleep(250);
             }
             mServerAlive = false;
-            mServerRetryAt = android.os.SystemClock.uptimeMillis() + SERVER_COOLDOWN;
-            recordEngineError("server(:black) unreachable, cooldown " + SERVER_COOLDOWN + "ms");
+            mServerRetryAt = android.os.SystemClock.uptimeMillis() + cooldown;
+            recordEngineError("server(:black) unreachable, cooldown " + cooldown + "ms");
             return false;
         } finally {
             mServerProbe.set(false);
