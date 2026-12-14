@@ -18,9 +18,7 @@ import java.util.Set;
 
 import top.niunaijun.blackbox.BlackBoxCore;
 
-import top.niunaijun.blackbox.app.BActivityThread;
 import top.niunaijun.blackbox.core.env.BEnvironment;
-import top.niunaijun.blackbox.core.system.ProcFileSpoof;
 import top.niunaijun.blackbox.utils.FileUtils;
 import top.niunaijun.blackbox.utils.TrieTree;
 
@@ -173,8 +171,16 @@ public class IOCore {
     }
 
     private void proc(Map<String, String> rule) {
-        // M1: /proc/self/{cmdline,environ,status,maps} 虚拟身份伪装。
-        // 生成伪文件并注册重定向规则（此时规则尚未生效，读真实 /proc 不会被拦截）。
-        ProcFileSpoof.install(BEnvironment.getProcDir(BActivityThread.getAppPid()), rule);
+        // 与上游原版保持一致：仅伪装 cmdline（伪文件由 BProcessManagerService 统一生成）。
+        // 注意：不再挂载自研 ProcFileSpoof 的 environ/status/maps 全套伪装，
+        // 参考发行版（实测流畅）即此行为，多余的 IO 重定向反而拖慢 vApp 启动。
+        int appPid = BlackBoxCore.getAppPid();
+        int pid = Process.myPid();
+        String selfProc = "/proc/self/";
+        String proc = "/proc/" + pid + "/";
+
+        String cmdline = new File(BEnvironment.getProcDir(appPid), "cmdline").getAbsolutePath();
+        rule.put(proc + "cmdline", cmdline);
+        rule.put(selfProc + "cmdline", cmdline);
     }
 }
