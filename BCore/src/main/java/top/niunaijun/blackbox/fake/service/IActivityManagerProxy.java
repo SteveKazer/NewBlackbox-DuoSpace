@@ -585,7 +585,7 @@ public class IActivityManagerProxy extends ClassInvocationStub {
                 android.app.Application app = BActivityThread.getApplication();
                 proxyIntent.setExtrasClassLoader(app != null
                         ? app.getClassLoader()
-                        : top.niunaijun.blackbox.ProxyBroadcastRecord.class.getClassLoader());
+                        : ProxyBroadcastRecord.class.getClassLoader());
                 ProxyBroadcastRecord.saveStub(proxyIntent, intent, BActivityThread.getUserId());
                 args[intentIndex] = proxyIntent;
             }
