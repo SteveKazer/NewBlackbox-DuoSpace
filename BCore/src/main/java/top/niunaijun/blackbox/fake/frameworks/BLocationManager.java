@@ -11,6 +11,7 @@ import top.niunaijun.blackbox.core.system.ServiceManager;
 import top.niunaijun.blackbox.core.system.location.IBLocationManagerService;
 import top.niunaijun.blackbox.entity.location.BCell;
 import top.niunaijun.blackbox.entity.location.BLocation;
+import top.niunaijun.blackbox.entity.location.BWiFi;
 
 
 public class BLocationManager extends BlackManager<IBLocationManagerService> {
@@ -60,6 +61,25 @@ public class BLocationManager extends BlackManager<IBLocationManagerService> {
         } catch (RemoteException e) {
             e.printStackTrace();
         }
+    }
+
+    /** 虚拟定位：设置伪造的 WiFi 热点列表（目标城市真实 BSSID） */
+    public void setWifiList(int userId, String pkg, List<BWiFi> wifiList) {
+        try {
+            getService().setWifiList(userId, pkg, wifiList);
+        } catch (RemoteException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /** 虚拟定位：读取伪造的 WiFi 热点列表 */
+    public List<BWiFi> getWifiList(int userId, String pkg) {
+        try {
+            return getService().getWifiList(userId, pkg);
+        } catch (RemoteException e) {
+            e.printStackTrace();
+        }
+        return null;
     }
 
     public void setAllCell(int userId, String pkg, List<BCell> cells) {

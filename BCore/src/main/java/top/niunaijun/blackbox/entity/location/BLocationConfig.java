@@ -13,6 +13,8 @@ public class BLocationConfig implements Parcelable {
     public List<BCell> allCell;
     public List<BCell> neighboringCellInfo;
     public BLocation location;
+    /** 虚拟定位：伪造的 WiFi 热点列表（getScanResults/getConnectionInfo 用） */
+    public List<BWiFi> wifiList;
 
     @Override
     public int describeContents() {
@@ -32,6 +34,10 @@ public class BLocationConfig implements Parcelable {
         this.allCell = in.createTypedArrayList(BCell.CREATOR);
         this.neighboringCellInfo = in.createTypedArrayList(BCell.CREATOR);
         this.location = in.readParcelable(BLocation.class.getClassLoader());
+        // 放在末尾：旧数据反序列化时 dataAvail<=0 时保持 null，向后兼容
+        if (in.dataAvail() > 0) {
+            this.wifiList = in.createTypedArrayList(BWiFi.CREATOR);
+        }
     }
 
 
@@ -42,6 +48,7 @@ public class BLocationConfig implements Parcelable {
         dest.writeTypedList(this.allCell);
         dest.writeTypedList(this.neighboringCellInfo);
         dest.writeParcelable(this.location, flags);
+        dest.writeTypedList(this.wifiList);
     }
 
     public static final Creator<BLocationConfig> CREATOR = new Creator<BLocationConfig>() {

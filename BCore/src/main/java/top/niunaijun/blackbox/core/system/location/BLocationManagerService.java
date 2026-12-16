@@ -25,6 +25,7 @@ import top.niunaijun.blackbox.core.system.ISystemService;
 import top.niunaijun.blackbox.entity.location.BCell;
 import top.niunaijun.blackbox.entity.location.BLocation;
 import top.niunaijun.blackbox.entity.location.BLocationConfig;
+import top.niunaijun.blackbox.entity.location.BWiFi;
 import top.niunaijun.blackbox.fake.frameworks.BLocationManager;
 import top.niunaijun.blackbox.utils.CloseUtils;
 import top.niunaijun.blackbox.utils.FileUtils;
@@ -182,6 +183,28 @@ public class BLocationManagerService extends IBLocationManagerService.Stub imple
                 return config.location;
             case BLocationManager.GLOBAL_MODE:
                 return mGlobalConfig.location;
+            case BLocationManager.CLOSE_MODE:
+            default:
+                return null;
+        }
+    }
+
+    @Override
+    public void setWifiList(int userId, String pkg, List<BWiFi> wifiList) {
+        synchronized (mLocationConfigs) {
+            getOrCreateConfig(userId, pkg).wifiList = wifiList;
+            save();
+        }
+    }
+
+    @Override
+    public List<BWiFi> getWifiList(int userId, String pkg) {
+        BLocationConfig config = getOrCreateConfig(userId, pkg);
+        switch (config.pattern) {
+            case BLocationManager.OWN_MODE:
+                return config.wifiList;
+            case BLocationManager.GLOBAL_MODE:
+                return mGlobalConfig.wifiList;
             case BLocationManager.CLOSE_MODE:
             default:
                 return null;

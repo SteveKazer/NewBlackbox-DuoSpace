@@ -115,8 +115,17 @@ public class ITelephonyManagerProxy extends BinderInvocationStub {
             if (BLocationManager.isFakeLocationEnable()) {
                 BCell cell = BLocationManager.get().getCell(BActivityThread.getUserId(), BActivityThread.getAppPackageName());
                 if (cell != null) {
-                    
-                    return null;
+                    // 反射构造 GsmCellLocation(LAC, CID)，替代上游的 return null 占位。
+                    // 网络定位 SDK 读基站三元组 (MCC/MNC/LAC/CID) 发服务端算坐标。
+                    try {
+                        Class<?> cls = Class.forName("android.telephony.gsm.GsmCellLocation");
+                        java.lang.reflect.Constructor<?> ctor = cls.getConstructor(int.class, int.class);
+                        Object gsm = ctor.newInstance(cell.LAC, cell.CID);
+                        Log.d(TAG, "getCellLocation fake -> LAC=" + cell.LAC + " CID=" + cell.CID);
+                        return gsm;
+                    } catch (Throwable e) {
+                        Log.w(TAG, "build fake GsmCellLocation failed", e);
+                    }
                 }
             }
             return method.invoke(who, args);

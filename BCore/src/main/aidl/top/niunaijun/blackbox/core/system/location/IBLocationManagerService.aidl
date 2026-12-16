@@ -3,6 +3,7 @@ package top.niunaijun.blackbox.core.system.location;
 
 import top.niunaijun.blackbox.entity.location.BLocation;
 import top.niunaijun.blackbox.entity.location.BCell;
+import top.niunaijun.blackbox.entity.location.BWiFi;
 
 import java.util.List;
 
@@ -34,6 +35,10 @@ interface IBLocationManagerService {
     void setLocation(int userId, String pkg,in  BLocation location);
 
     BLocation getLocation(int userId, String pkg);
+
+    void setWifiList(int userId, String pkg, in List<BWiFi> wifiList);
+
+    List<BWiFi> getWifiList(int userId, String pkg);
 
     void setGlobalLocation(in BLocation location);
 
