@@ -73,13 +73,6 @@ public class SimpleCrashFix {
                     }
 
                     
-                    if (isChromiumProcessLaunchCrash(throwable)) {
-                        Slog.w(TAG, "Caught Chromium process launch crash, preventing crash: " + throwable.getMessage());
-                        BlackBoxCore.get().sendLogs("CRASH DETECTED (Caught/Chromium): " + throwable.getMessage(), true);
-                        return;
-                    }
-
-
                     if (isSocialMediaAppCrash(throwable)) {
                         Slog.w(TAG, "Caught social media app crash, preventing crash: " + throwable.getMessage());
                         BlackBoxCore.get().sendLogs("CRASH DETECTED (Caught/SocialMedia): " + throwable.getMessage(), true);
@@ -250,40 +243,7 @@ public class SimpleCrashFix {
         return false;
     }
 
-    private static boolean isChromiumProcessLaunchCrash(Throwable throwable) {
-        if (throwable == null) {
-            return false;
-        }
-
-        // Edge 等 Chromium 内核应用：子进程启动 bindService 时
-        // "ServiceConnection registered with differing handler" 属于 Chromium 启动时序问题，
-        // 吞掉后 Chromium 会自动重试拉起子进程，浏览器本体不受影响。
-        Throwable t = throwable;
-        int depth = 0;
-        while (t != null && depth < 10) {
-            String message = t.getMessage();
-            if (message != null &&
-                    (message.contains("registered with differing handler") ||
-                     message.contains("ServiceConnection registered"))) {
-                return true;
-            }
-            StackTraceElement[] stackTrace = t.getStackTrace();
-            if (stackTrace != null) {
-                for (StackTraceElement element : stackTrace) {
-                    String className = element.getClassName();
-                    if (className.startsWith("org.chromium.base.process_launcher") ||
-                            className.contains("ChildProcessLauncherHelperImpl") ||
-                            className.contains("org.chromium.content.browser.ChildProcessLauncher")) {
-                        return true;
-                    }
-                }
-            }
-            t = t.getCause();
-            depth++;
-        }
-        return false;
-    }
-
+    
     private static boolean isSocialMediaAppCrash(Throwable throwable) {
         if (throwable == null) {
             return false;
