@@ -54,12 +54,18 @@ public class ILocaleManagerProxy extends BinderInvocationStub {
         }
     }
 
-    /** ChatGPT 等也会调 getApplicationLocales（READ_APP_SPECIFIC_LOCALES 权限），同样 SecurityException */
+    /**
+     * ChatGPT 等也会调 getApplicationLocales（READ_APP_SPECIFIC_LOCALES 权限），同样 SecurityException。
+     * 注意：绝不能返回 null——调用方会对返回值直接调 LocaleList.size()/isEmpty()，
+     * 返回 null 会立刻触发 NPE（crash-20261217_113309/113314/113315/113317:
+     * "Attempt to invoke virtual method 'int android.os.LocaleList.size()' on a null object reference"）。
+     * 返回空 LocaleList 语义等价于"该应用未设置语言"，既不崩溃也不改变行为。
+     */
     @ProxyMethod("getApplicationLocales")
     public static class GetApplicationLocales extends MethodHook {
         @Override
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
-            return null;
+            return android.os.LocaleList.getEmptyLocaleList();
         }
     }
 }
