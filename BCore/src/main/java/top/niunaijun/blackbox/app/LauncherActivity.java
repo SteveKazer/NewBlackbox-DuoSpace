@@ -77,17 +77,31 @@ public class LauncherActivity extends Activity {
             }
             
             
+            // 应用名/图标优先从真机 PM 取（真机一定装了这个应用，label 是真实应用名如"钉钉"），
+            // 虚拟 PM 的 packageInfo 可能查不到（installed=false 时序窗口），
+            // 此时绝不能把裸包名 com.xxx 显示到界面上——那正是用户看到的"白屏+包名"。
+            // 真机也拿不到就留空，绝不用 packageName 兜底。
             Drawable drawable = null;
-            String appName = packageName;
+            String appName = "";
             try {
-                if (packageInfo != null && packageInfo.applicationInfo != null) {
-                    PackageManager pm = getPackageManager();
-                    drawable = pm.getApplicationIcon(packageInfo.applicationInfo);
-                    CharSequence label = pm.getApplicationLabel(packageInfo.applicationInfo);
-                    if (label != null) appName = label.toString();
-                }
+                PackageManager pm = getPackageManager();
+                android.content.pm.ApplicationInfo realInfo = pm.getApplicationInfo(packageName, 0);
+                drawable = pm.getApplicationIcon(realInfo);
+                CharSequence label = pm.getApplicationLabel(realInfo);
+                if (label != null) appName = label.toString();
             } catch (Exception e) {
-                Slog.w(TAG, "Failed to load app icon or name for " + packageName + ": " + e.getMessage());
+                Slog.w(TAG, "Failed to load real app icon or name for " + packageName + ": " + e.getMessage());
+                // 真机 PM 也拿不到时，退回虚拟 PM 的 packageInfo（若可用）
+                try {
+                    if (packageInfo != null && packageInfo.applicationInfo != null) {
+                        PackageManager pm = getPackageManager();
+                        drawable = pm.getApplicationIcon(packageInfo.applicationInfo);
+                        CharSequence label = pm.getApplicationLabel(packageInfo.applicationInfo);
+                        if (label != null && !label.toString().equals(packageName)) appName = label.toString();
+                    }
+                } catch (Exception e2) {
+                    Slog.w(TAG, "Failed to load virtual app icon or name for " + packageName + ": " + e2.getMessage());
+                }
             }
             setContentView(R.layout.activity_launcher);
             ImageView iconView = findViewById(R.id.iv_icon);
@@ -185,16 +199,16 @@ public class LauncherActivity extends Activity {
                 BlackBoxCore.getBActivityManager().startActivity(launchIntent, userId);
                 
                 Slog.d(TAG, "App launch initiated successfully");
-            } catch (Exception e) {
+            } catch (Throwable e) {
                 Slog.e(TAG, "Error launching app", e);
-                
-                
+                // 启动失败时 finish 掉闪屏，别让它卡在白屏上不消失。
+                // 之前的白屏（显示包名的那个画面）就是这里失败后没 finish 卡住的。
                 runOnUiThread(() -> {
                     try {
-                        
                         Slog.e(TAG, "Failed to launch app: " + e.getMessage());
-                    } catch (Exception uiException) {
-                        Slog.e(TAG, "Error showing error message", uiException);
+                        finish();
+                    } catch (Throwable uiException) {
+                        Slog.e(TAG, "Error finishing launcher", uiException);
                     }
                 });
             }
